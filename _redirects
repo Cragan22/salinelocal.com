@@ -15,3 +15,7 @@
 /products/*    /spotlight   301
 /about-us      /about       301
 /category/:slug  /:slug     301
+
+# Keep repo notes off the public site
+/CLAUDE.md  /404.html  404!
+/claude.md  /404.html  404!
