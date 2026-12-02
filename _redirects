@@ -1,8 +1,16 @@
 # Netlify redirect rules: https://docs.netlify.com/routing/redirects/
 # 302 (temporary) keeps printed QR codes changeable; a 301 gets cached by browsers.
 
+# Old WordPress store subdomain: forward everything here, path kept,
+# so the rules below still apply.
+https://store.salinelocal.com/*  https://salinelocal.com/:splat  301!
+
 # QR code on the printed Saline Local Spotlight cards (old BetterLinks short link)
-/go/saline-local-biz-cards  /spotlight  302
+/go/saline-local-biz-cards  /spotlight?utm_source=business-card&utm_medium=qr&utm_campaign=biz-cards  302
+# Old BetterLinks link from the retired MailerLite email sequence
+/go/claim-your-spot  /spotlight#claim-your-spot  302
+# Old BetterLinks post-purchase link (its old thank-you page no longer exists)
+/go/next-steps  /ad-details  302
 
 # Old store.salinelocal.com (SureCart/WordPress) paths that have no
 # matching page here. The store subdomain redirects to this site with
@@ -13,6 +21,8 @@
 /checkout/*    /spotlight   301
 /cart          /spotlight   301
 /products/*    /spotlight   301
+/ad-rates      /spotlight   301
+/ad-rates/*    /spotlight   301
 /about-us      /about       301
 /category/:slug  /:slug     301
 
