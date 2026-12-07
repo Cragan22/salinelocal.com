@@ -1,0 +1,74 @@
+/* ── Card status: "Now booking" banner, Booking badges, state toggles ──
+   Shared by every page. Which card is booking lives in /js/card-status.js. */
+
+/* State sections and nav items are switched with the hidden attribute.
+   This keeps them hidden even where a class sets display. */
+[hidden] { display: none !important; }
+
+.sl-now-booking {
+  display: block;
+  background: var(--pine, #1E3A2F);
+  color: var(--cream, #F8F5EE);
+  font-family: var(--font-sans, 'Nunito', system-ui, sans-serif);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+  padding: 9px 16px;
+  transition: background .14s;
+}
+.sl-now-booking:hover { background: var(--pine-hover, #2A4E3E); }
+.sl-now-booking:focus-visible { outline: 2px solid var(--amber-light, #E5A94F); outline-offset: -4px; }
+.sl-now-booking strong { color: var(--amber-light, #E5A94F); font-weight: 800; }
+.sl-now-booking-arrow {
+  display: inline-block;
+  margin-left: 4px;
+  color: var(--amber-light, #E5A94F);
+  font-weight: 800;
+  transition: transform .14s;
+}
+.sl-now-booking:hover .sl-now-booking-arrow { transform: translateX(3px); }
+@media (max-width: 520px) {
+  .sl-now-booking { font-size: 0.8125rem; padding: 8px 14px; }
+}
+
+/* Small "Booking" badge next to the Spotlight / Advertise links */
+.sl-booking-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 7px;
+  background: var(--pine, #1E3A2F);
+  color: var(--cream, #F8F5EE);
+  font-family: var(--font-sans, 'Nunito', system-ui, sans-serif);
+  font-size: 0.625rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  vertical-align: middle;
+  border-radius: 4px;
+}
+.nav-spotlight .sl-booking-badge { margin-left: 2px; }
+
+/* Hero tags ("Now booking", "Sold out"), same shape as the Sold Out badge */
+.sl-hero-tag {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 7px 14px;
+  background: var(--amber-light, #E5A94F);
+  color: var(--pine, #1E3A2F);
+  font-family: var(--font-sans, 'Nunito', system-ui, sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  line-height: 1.4;
+  border-radius: 6px;
+}
+.sl-hero-tag.is-sold-out {
+  background: var(--cream, #F8F5EE);
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.spotlight-cta .sl-hero-tag + .cta-eyebrow { display: block; }
+.mega-drop .drop-title { white-space: nowrap; }

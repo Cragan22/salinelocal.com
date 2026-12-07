@@ -29,3 +29,5 @@ https://store.salinelocal.com/*  https://salinelocal.com/:splat  301!
 # Keep repo notes off the public site
 /CLAUDE.md  /404.html  404!
 /claude.md  /404.html  404!
+/SWITCHING.md  /404.html  404!
+/switching.md  /404.html  404!

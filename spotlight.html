@@ -1086,6 +1086,121 @@
     @media (max-width: 520px) {
       .trust-grid, .trust-grid.is-five { grid-template-columns: 1fr; }
     }
+
+    /* ── SPOTLIGHT 9x12 SPOT LAYOUT ────────────────────── */
+    /* The card drawn true to size: --in is one inch of the 9" wide card, so every
+       spot keeps its real proportions and 1/8" gutters at any screen width. */
+    .availability .sp-flip { max-width: 500px; margin: 28px auto 0; container-type: inline-size; }
+    .sp-flip .flip-card-inner { aspect-ratio: 9 / 12; }
+    .sp-face {
+      --in: calc(100cqw / 9);
+      background: var(--cream);
+      padding: calc(0.25 * var(--in));
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: 2.4375fr 2.4375fr 1.25fr 2.4375fr 2.4375fr;
+      grid-template-areas:
+        "s1 m1 s3"
+        "s2 m1 s4"
+        "strip strip strip"
+        "l1 l1 s5"
+        "l1 l1 s6";
+      gap: calc(0.125 * var(--in));
+      text-align: center;
+    }
+    .sp-slot { display: grid; min-width: 0; min-height: 0; gap: calc(0.125 * var(--in)); }
+    [data-sp-slot$="-s1"] { grid-area: s1; }
+    [data-sp-slot$="-s2"] { grid-area: s2; }
+    [data-sp-slot$="-s3"] { grid-area: s3; }
+    [data-sp-slot$="-s4"] { grid-area: s4; }
+    [data-sp-slot$="-s5"] { grid-area: s5; }
+    [data-sp-slot$="-s6"] { grid-area: s6; }
+    [data-sp-slot$="-m1"] { grid-area: m1; }
+    [data-sp-slot$="-l1"] { grid-area: l1; }
+    .sp-slot.sp-div-mm { grid-template-columns: 1fr 1fr; }
+    .sp-slot.sp-div-ssss { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+    .sp-slot.sp-div-ss { grid-template-rows: 1fr 1fr; }
+
+    .sp-face .cc-spot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      padding: 2cqw;
+      border-radius: 1.4cqw;
+      font-size: max(3.4cqw, 11px);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .sp-face .cc-spot.is-open { background: rgba(200,146,58,0.14); border: 1px dashed var(--amber); color: var(--amber-dark); }
+    .sp-face .cc-spot.is-sold { background: var(--pine); border: 1px solid var(--pine); color: var(--cream); }
+    .sp-face .cc-spot strong { display: block; font-weight: 800; letter-spacing: 0.04em; }
+    .sp-face .cc-spot.is-sold strong { letter-spacing: 0.08em; }
+    .sp-face .cc-spot small { display: block; font-size: max(3cqw, 10px); font-weight: 700; overflow-wrap: anywhere; }
+    .sp-face .cc-spot .sp-dims { display: block; margin-top: 0.6cqw; font-size: max(2.1cqw, 8px); font-weight: 600; opacity: 0.75; }
+    .sp-l.cc-spot { font-size: max(4.4cqw, 13px); }
+    .sp-l.cc-spot small { font-size: max(3.6cqw, 11px); }
+    @container (max-width: 420px) {
+      .sp-face .cc-spot .sp-dims { display: none; }
+    }
+
+    .sp-strip {
+      grid-area: strip;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2cqw;
+      padding: 1cqw 2cqw;
+      border-radius: 1.4cqw;
+      background: var(--white);
+      border: 1px solid var(--border);
+      min-height: 0;
+      min-width: 0;
+    }
+    .sp-strip-brand { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+    .sp-strip .cc-strip-logo { height: 6.5cqw; width: auto; max-width: 24cqw; object-fit: contain; }
+    .sp-strip-word {
+      font-size: max(1.3cqw, 5px);
+      font-weight: 800;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.3cqw;
+      padding-left: 0.5em;
+    }
+    .sp-strip .cc-strip-info { flex: 1; min-width: 0; font-size: max(1.35cqw, 5px); line-height: 1.35; text-align: left; color: var(--ink); border-left: 1px solid var(--border); padding-left: 2cqw; }
+    .sp-strip .cc-strip-info b { color: var(--pine); font-weight: 800; }
+    .sp-strip .cc-postal {
+      border: 1px solid var(--ink);
+      padding: 0.8cqw 1.4cqw;
+      font-size: max(1.35cqw, 5px);
+      line-height: 1.3;
+      text-align: left;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sp-strip .cc-indicia {
+      border: 1px solid var(--ink);
+      padding: 0.5cqw 1cqw;
+      font-size: max(1.15cqw, 5px);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Caption under the printed card flip */
+    .proof-caption {
+      margin-top: 10px;
+      font-size: 0.875rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .proof-caption a { color: var(--pine); font-weight: 700; text-decoration: underline; }
+    .proof-caption a:hover { color: var(--amber-dark); }
   </style>
   <link rel="stylesheet" href="/css/faq.css" />
   <script type="application/ld+json">
@@ -1099,7 +1214,7 @@
         "name": "What's the difference between Small, Medium, and Large?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A Small ad is 2 by 2.75 inches for $300. A Medium ad is 2.75 by 4.17 inches for $550. A Large ad is 5.667 by 4.17 inches for $900. Every size is full color and goes to the same 10,000 homes."
+          "text": "A Small ad is 2.75 by 2.4375 inches for $300. A Medium ad is 2.75 by 5 inches for $550. A Large ad is 5.625 by 5 inches for $900. Every size is full color and goes to the same 10,000 homes."
         }
       },
       {
@@ -1147,7 +1262,7 @@
         "name": "When does the next card mail?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "There's no set mail date for the next card yet. A card mails once its spots fill up. Claim your spot, and I'll keep you posted on timing."
+          "text": "The January 2027 Spotlight mails in late January. Spots close January 22, or sooner if the card fills up."
         }
       },
       {
@@ -1229,18 +1344,12 @@
           "@type": "Answer",
           "text": "Postcards pay off fastest for businesses where one or two new customers more than cover the cost of the ad, like home services, dental, or insurance. Think of your ad as a small billboard in every mailbox. People may not call the first time they see it, but they start to recognize your name. Give them a reason to call now with a clear offer that shows what you do, why you're the right choice, and why today is the day to reach out. And plan on more than one mailing, because people buy from the businesses they see again and again."
         }
-      },
-      {
-        "@type": "Question",
-        "name": "Is there a smaller option?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. The Saline Local Community Card is a 6.5 by 12 inch card that goes to roughly 5,000 homes in Benton. Every spot is $250. <a href=\"https://salinelocal.com/community-card\">See the Community Card<\/a>"
-        }
       }
     ]
   }
   </script>
+  <link rel="stylesheet" href="/css/card-status.css" />
+  <script src="/js/card-status.js" defer></script>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -1252,6 +1361,10 @@
 <!-- ════════════════════════════════════════════════
      HEADER
 ════════════════════════════════════════════════ -->
+<!-- Now booking banner: text and link come from /js/card-status.js -->
+<a href="/spotlight#claim-your-spot" class="sl-now-booking" data-sl-banner>
+  <strong>Now booking:</strong> <span data-sl-banner-text>the January 2027 Spotlight. 10,000+ homes across Saline County. Reserve your spot by January&nbsp;22.</span><span class="sl-now-booking-arrow" aria-hidden="true">&rarr;</span>
+</a>
 <header class="site-header">
   <div class="container">
     <div class="header-inner">
@@ -1340,7 +1453,7 @@
           </li>
 
           <li class="nav-item nav-advertise">
-            <a href="/community-card.html" class="nav-link nav-spotlight">
+            <a href="/spotlight.html" class="nav-link nav-spotlight" data-sl-nav-advertise>
               Advertise
               <svg class="chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                 <path d="M2 4.5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1348,8 +1461,9 @@
             </a>
             <div class="mega-drop mega-drop-right" role="menu">
               <ul>
-                <li><a href="/community-card.html" role="menuitem"><span class="drop-title">Saline Local Community Card</span><span class="drop-sub">4,920 Benton homes &middot; $250 per spot</span></a></li>
-                <li><a href="/spotlight.html" role="menuitem"><span class="drop-title">Saline Local Spotlight</span><span class="drop-sub">10,000 homes &middot; from $300</span></a></li>
+                <li data-sl-nav-card="spotlight"><a href="/spotlight.html" role="menuitem"><span class="drop-title">Saline Local Spotlight <span class="sl-booking-badge" data-sl-booking-badge="spotlight">Booking</span></span><span class="drop-sub">10,000 homes &middot; from $300</span></a></li>
+                <li data-sl-nav-card="community-card" hidden><a href="/community-card.html" role="menuitem"><span class="drop-title">Saline Local Community Card <span class="sl-booking-badge" data-sl-booking-badge="community-card">Booking</span></span><span class="drop-sub">4,920 Benton homes &middot; $250 per spot</span></a></li>
+                <li><a href="/past-cards.html" role="menuitem"><span class="drop-title">Past Cards</span><span class="drop-sub">Every card we've mailed</span></a></li>
               </ul>
             </div>
           </li>
@@ -1381,8 +1495,8 @@
     <li><a href="/health.html">Health &amp; Beauty</a></li>
   </ul>
   <p class="mobile-section-label">Advertise</p>
-  <a href="/community-card.html" class="mobile-spotlight-link">Community Card &middot; $250</a>
-  <a href="/spotlight.html" class="mobile-spotlight-link">Spotlight Mailer &middot; from $300</a>
+  <a href="/spotlight.html" class="mobile-spotlight-link" data-sl-nav-card="spotlight">Spotlight Mailer &middot; from $300 <span class="sl-booking-badge" data-sl-booking-badge="spotlight">Booking</span></a>
+  <a href="/community-card.html" class="mobile-spotlight-link" data-sl-nav-card="community-card" hidden>Community Card &middot; $250 <span class="sl-booking-badge" data-sl-booking-badge="community-card">Booking</span></a>
 </nav>
 
 
@@ -1391,11 +1505,16 @@
 ════════════════════════════════════════════════ -->
 <section class="spotlight-cta" aria-labelledby="spotlight-hero-heading">
   <div class="spotlight-cta-inner">
+    <span class="sl-hero-tag" data-sl-show="spotlight:booking">Now booking: <span data-sl-text="spotlight.edition">January 2027</span> card. Reserve by <span data-sl-text="spotlight.reserveByShort">January 22</span>.</span>
+    <span class="sl-hero-tag is-sold-out" data-sl-show="spotlight:between-editions" hidden>Sold out</span>
     <span class="cta-eyebrow">The Saline Local Spotlight</span>
     <h1 id="spotlight-hero-heading">Get Your Business in Front of 10,000 Saline County Homes</h1>
     <p>Need a budget-friendly way to connect with local customers? The Spotlight is a direct-mail postcard that puts your business in front of 10,000 Saline County homes — no massive ad budget required.</p>
-    <a href="#claim-your-spot" class="btn-amber-lg">
+    <a href="#claim-your-spot" class="btn-amber-lg" data-sl-show="spotlight:booking">
       Claim Your Spot
+    </a>
+    <a href="/community-card#claim-your-spot" class="btn-amber-lg" data-sl-show="spotlight:between-editions" hidden>
+      See the Card That's Booking Now
     </a>
   </div>
 </section>
@@ -1426,6 +1545,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
         Tap to flip
       </p>
+      <p class="proof-caption">The October 2026 Spotlight. <a href="/past-cards.html">See all past cards</a></p>
     </div>
   </div>
   <script>
@@ -1515,39 +1635,73 @@
 <!-- ════════════════════════════════════════════════
      AVAILABILITY
 ════════════════════════════════════════════════ -->
-<section class="availability">
+<section class="availability" data-sl-show="spotlight:booking">
   <div class="container">
     <span class="availability-eyebrow">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      September 2026 Mailing
+      <span><span data-sl-text="spotlight.edition">January 2027</span> Mailing</span>
     </span>
     <h2>Live View of Open Spots — Claim Yours Now!</h2>
     <p>Only one business per category makes it onto each mailer, and spots for the next drop are going fast. Reach out today to lock in your category before someone else does.</p>
 
-    <!-- ═══ SPOT COUNTER: update these two numbers for each mailing ═══
-         Card has 18 spots total (8 front + 10 back). Available + Sold should add up to 18. -->
+    <!-- ═══ SPOT COUNTER: calculated from the spot layout below.
+         Mark spots sold in /js/card-status.js (soldSpots). The numbers here are only a no-JavaScript fallback. -->
     <div class="spot-counter">
       <div class="spot-stat is-available">
         <span class="spot-stat-dot" aria-hidden="true"></span>
-        <div><span class="spot-stat-num">0</span><span class="spot-stat-label">Available</span></div>
+        <div><span class="spot-stat-num" id="spAvailableCount">16</span><span class="spot-stat-label">Available</span></div>
       </div>
       <div class="spot-stat">
         <span class="spot-stat-dot" aria-hidden="true"></span>
-        <div><span class="spot-stat-num">18</span><span class="spot-stat-label">Sold</span></div>
+        <div><span class="spot-stat-num" id="spSoldCount">0</span><span class="spot-stat-label">Sold</span></div>
       </div>
     </div>
     <!-- ═══ END SPOT COUNTER ═══ -->
 
-    <div class="flip-card" id="spotsFlipCard">
+    <!-- ═══ SPOT LAYOUT: the 9x12 card, drawn true to size. Each side has 8 spots:
+         s1-s6 (Small), m1 (Medium), l1 (Large). /js/card-status.js redraws the spots
+         from its settings; the markup here is the default (nothing sold). -->
+    <div class="flip-card sp-flip" id="spotsFlipCard">
       <div class="flip-card-inner">
-        <img class="flip-card-face flip-card-front" src="/images/Saline-Local-Spotlight-avail-spots-1.jpg" alt="Live availability map of Spotlight mailer ad spots, showing which ad sizes are sold and which are still open" />
-        <img class="flip-card-face flip-card-back" src="/images/Saline-Local-Spotlight-avail-spots-2.jpg" alt="Live availability map of Spotlight mailer ad spots, showing which ad sizes are sold and which are still open" />
+        <div class="flip-card-face flip-card-front sp-face" id="spFront" data-sp-face aria-label="Front of the January card">
+          <div class="sp-slot sp-slot-s" data-sp-slot="front-s1" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="front-s1"><strong>Small</strong><small>$300</small><span class="sp-dims">2.75&quot; &times; 2.4375&quot;</span></div></div>
+          <div class="sp-slot sp-slot-s" data-sp-slot="front-s2" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="front-s2"><strong>Small</strong><small>$300</small><span class="sp-dims">2.75&quot; &times; 2.4375&quot;</span></div></div>
+          <div class="sp-slot sp-slot-m" data-sp-slot="front-m1" data-sp-size="m"><div class="cc-spot sp-spot sp-m is-open" data-spot="front-m1"><strong>Medium</strong><small>$550</small><span class="sp-dims">2.75&quot; &times; 5&quot;</span></div></div>
+          <div class="sp-slot sp-slot-s" data-sp-slot="front-s3" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="front-s3"><strong>Small</strong><small>$300</small><span class="sp-dims">2.75&quot; &times; 2.4375&quot;</span></div></div>
+          <div class="sp-slot sp-slot-s" data-sp-slot="front-s4" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="front-s4"><strong>Small</strong><small>$300</small><span class="sp-dims">2.75&quot; &times; 2.4375&quot;</span></div></div>
+          <div class="cc-strip sp-strip" aria-label="Mailing panel: Saline Local Spotlight logo, contact info, postal customer box and postage indicia">
+            <span class="sp-strip-brand"><img class="cc-strip-logo" src="/images/logo.png" alt="Saline Local" /><span class="sp-strip-word">Spotlight</span></span>
+            <span class="cc-strip-info">To be included in our next<br>Spotlight mailer visit:<br><b>salinelocal.com/spotlight</b><br>501.502.2279 &middot; chris@salinelocal.com</span>
+            <span class="cc-postal">Local<br>Postal Customer</span>
+            <span class="cc-indicia">PRSRT STD<br>ECRWSS<br>U.S.POSTAGE<br>PAID<br>EDDM RETAIL</span>
+          </div>
+          <div class="sp-slot sp-slot-l" data-sp-slot="front-l1" data-sp-size="l"><div class="cc-spot sp-spot sp-l is-open" data-spot="front-l1"><strong>Large</strong><small>$900</small><span class="sp-dims">5.625&quot; &times; 5&quot;</span></div></div>
+          <div class="sp-slot sp-slot-s" data-sp-slot="front-s5" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="front-s5"><strong>Small</strong><small>$300</small><span class="sp-dims">2.75&quot; &times; 2.4375&quot;</span></div></div>
+          <div class="sp-slot sp-slot-s" data-sp-slot="front-s6" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="front-s6"><strong>Small</strong><small>$300</small><span class="sp-dims">2.75&quot; &times; 2.4375&quot;</span></div></div>
+        </div>
+        <div class="flip-card-face flip-card-back sp-face" id="spBack" data-sp-face aria-label="Back of the January card">
+          <div class="sp-slot sp-slot-s" data-sp-slot="back-s1" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="back-s1"><strong>Small</strong><small>$300</small><span class="sp-dims">2.75&quot; &times; 2.4375&quot;</span></div></div>
+          <div class="sp-slot sp-slot-s" data-sp-slot="back-s2" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="back-s2"><strong>Small</strong><small>$300</small><span class="sp-dims">2.75&quot; &times; 2.4375&quot;</span></div></div>
+          <div class="sp-slot sp-slot-m" data-sp-slot="back-m1" data-sp-size="m"><div class="cc-spot sp-spot sp-m is-open" data-spot="back-m1"><strong>Medium</strong><small>$550</small><span class="sp-dims">2.75&quot; &times; 5&quot;</span></div></div>
+          <div class="sp-slot sp-slot-s" data-sp-slot="back-s3" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="back-s3"><strong>Small</strong><small>$300</small><span class="sp-dims">2.75&quot; &times; 2.4375&quot;</span></div></div>
+          <div class="sp-slot sp-slot-s" data-sp-slot="back-s4" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="back-s4"><strong>Small</strong><small>$300</small><span class="sp-dims">2.75&quot; &times; 2.4375&quot;</span></div></div>
+          <div class="cc-strip sp-strip" aria-label="Mailing panel: Saline Local Spotlight logo, contact info, postal customer box and postage indicia">
+            <span class="sp-strip-brand"><img class="cc-strip-logo" src="/images/logo.png" alt="Saline Local" /><span class="sp-strip-word">Spotlight</span></span>
+            <span class="cc-strip-info">To be included in our next<br>Spotlight mailer visit:<br><b>salinelocal.com/spotlight</b><br>501.502.2279 &middot; chris@salinelocal.com</span>
+            <span class="cc-postal">Local<br>Postal Customer</span>
+            <span class="cc-indicia">PRSRT STD<br>ECRWSS<br>U.S.POSTAGE<br>PAID<br>EDDM RETAIL</span>
+          </div>
+          <div class="sp-slot sp-slot-l" data-sp-slot="back-l1" data-sp-size="l"><div class="cc-spot sp-spot sp-l is-open" data-spot="back-l1"><strong>Large</strong><small>$900</small><span class="sp-dims">5.625&quot; &times; 5&quot;</span></div></div>
+          <div class="sp-slot sp-slot-s" data-sp-slot="back-s5" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="back-s5"><strong>Small</strong><small>$300</small><span class="sp-dims">2.75&quot; &times; 2.4375&quot;</span></div></div>
+          <div class="sp-slot sp-slot-s" data-sp-slot="back-s6" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="back-s6"><strong>Small</strong><small>$300</small><span class="sp-dims">2.75&quot; &times; 2.4375&quot;</span></div></div>
+        </div>
       </div>
     </div>
     <div class="flip-toggle" role="group" aria-label="Show side of mailer">
       <button type="button" class="btn" data-side="front" aria-pressed="true">Front</button>
       <button type="button" class="btn" data-side="back" aria-pressed="false">Back</button>
     </div>
+    <!-- ═══ END SPOT LAYOUT ═══ -->
   </div>
   <script>
     (function () {
@@ -1626,7 +1780,8 @@
 <!-- ════════════════════════════════════════════════
      COMPARE NOTE
 ════════════════════════════════════════════════ -->
-<section class="compare-note" aria-label="Compare with the Community Card">
+<!-- Shown only while both cards are booking (js/card-status.js) -->
+<section class="compare-note" aria-label="Compare with the Community Card" data-sl-show="community-card:booking spotlight:booking" hidden>
   <div class="container">
     <p>Working with a smaller budget? The <a href="/community-card.html">Saline Local Community Card</a> is our 6.5"×12" card, mailed to 4,920 Benton homes for $250 per spot.</p>
   </div>
@@ -1665,7 +1820,7 @@
     <div class="faq-list">
       <details class="faq-item" name="faq-spotlight">
         <summary>What's the difference between Small, Medium, and Large?<span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>A Small ad is 2 by 2.75 inches for $300. A Medium ad is 2.75 by 4.17 inches for $550. A Large ad is 5.667 by 4.17 inches for $900. Every size is full color and goes to the same 10,000 homes.</p></div>
+        <div class="faq-answer"><p>A Small ad is 2.75 by 2.4375 inches for $300. A Medium ad is 2.75 by 5 inches for $550. A Large ad is 5.625 by 5 inches for $900. Every size is full color and goes to the same 10,000 homes.</p></div>
       </details>
       <details class="faq-item" name="faq-spotlight">
         <summary>Which size should I choose?<span class="faq-icon" aria-hidden="true"></span></summary>
@@ -1689,7 +1844,7 @@
       </details>
       <details class="faq-item" name="faq-spotlight">
         <summary>When does the next card mail?<span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>There's no set mail date for the next card yet. A card mails once its spots fill up. Claim your spot, and I'll keep you posted on timing.</p></div>
+        <div class="faq-answer"><p>The January 2027 Spotlight mails in late January. Spots close January 22, or sooner if the card fills up.</p></div>
       </details>
       <details class="faq-item" name="faq-spotlight">
         <summary>What if my category is already taken?<span class="faq-icon" aria-hidden="true"></span></summary>
@@ -1731,10 +1886,6 @@
         <summary>How do I get the most out of my ad?<span class="faq-icon" aria-hidden="true"></span></summary>
         <div class="faq-answer"><p>Postcards pay off fastest for businesses where one or two new customers more than cover the cost of the ad, like home services, dental, or insurance. Think of your ad as a small billboard in every mailbox. People may not call the first time they see it, but they start to recognize your name. Give them a reason to call now with a clear offer that shows what you do, why you're the right choice, and why today is the day to reach out. And plan on more than one mailing, because people buy from the businesses they see again and again.</p></div>
       </details>
-      <details class="faq-item" name="faq-spotlight">
-        <summary>Is there a smaller option?<span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>Yes. The Saline Local Community Card is a 6.5 by 12 inch card that goes to roughly 5,000 homes in Benton. Every spot is $250. <a href="/community-card">See the Community Card</a></p></div>
-      </details>
     </div>
   </div>
 </section>
@@ -1743,7 +1894,7 @@
 <!-- ════════════════════════════════════════════════
      FINAL CTA — lead-capture form
 ════════════════════════════════════════════════ -->
-<section class="final-cta" id="claim-your-spot" aria-labelledby="claim-heading">
+<section class="final-cta" id="claim-your-spot" aria-labelledby="claim-heading" data-sl-show="spotlight:booking">
   <div class="final-cta-inner">
     <h2 id="claim-heading">Claim Your Spot</h2>
     <p>Ready to get your business in front of 10,000 local homes and businesses? Spots for the next mailing are limited — fill out the form below to get started.</p>
@@ -1801,6 +1952,18 @@
     <div class="form-success" role="status">Thanks — I'll be in touch soon about claiming your spot.</div>
 
     <p class="final-cta-note">Prefer to call? <a href="tel:+15015022279">(501) 502-2279</a>.</p>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     BETWEEN EDITIONS (shown only when the Spotlight is not booking)
+════════════════════════════════════════════════ -->
+<section class="final-cta" aria-labelledby="sp-bridge-heading" data-sl-show="spotlight:between-editions" hidden>
+  <div class="final-cta-inner">
+    <h2 id="sp-bridge-heading">The Spotlight is sold out. The Community Card is booking now.</h2>
+    <p>The Saline Local Community Card is our 6.5 by 12 inch card. It goes to about 5,000 homes in Benton, every spot is $250, and design is included.</p>
+    <a href="/community-card#claim-your-spot" class="btn-amber-lg">Claim your Community Card spot</a>
   </div>
 </section>
 
@@ -1875,6 +2038,7 @@
           <li><a href="/get-featured.html">Get Listed (Free)</a></li>
           <li><a href="/spotlight.html">Spotlight Mailer</a></li>
           <li><a href="/community-card.html">Community Card</a></li>
+          <li><a href="/past-cards.html">Past Cards</a></li>
           <li><a href="/about.html">About Saline Local</a></li>
           <li><a href="/contact.html">Contact Chris</a></li>
         </ul>

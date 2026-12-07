@@ -1283,6 +1283,51 @@
       color: var(--ink);
       white-space: nowrap;
     }
+    /* Printed card flip: the Community Card is 12 x 6.5 */
+    .flip-card-wide .flip-card-inner { aspect-ratio: 1600 / 866; }
+    .proof-caption {
+      margin-top: 10px;
+      font-size: 0.875rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .proof-caption a { color: var(--pine); font-weight: 700; text-decoration: underline; }
+    .proof-caption a:hover { color: var(--amber-dark); }
+
+    /* Notify-me block under the Spotlight bridge */
+    .notify-block {
+      margin: 44px auto 0;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      max-width: 460px;
+    }
+    .final-cta .notify-lead { font-size: 0.9375rem; margin-bottom: 14px; color: rgba(255,255,255,0.75); }
+    .notify-row { display: flex; gap: 8px; }
+    .notify-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 11px 14px;
+      border: 1.5px solid transparent;
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      color: var(--ink);
+      background: var(--white);
+    }
+    .notify-row input:focus { outline: none; border-color: var(--amber); }
+    .notify-submit { background: var(--white); color: var(--pine); border: 1.5px solid var(--white); }
+    .notify-submit:hover { background: var(--cream); }
+    .notify-submit:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+    .notify-form .form-error { margin: 12px 0 0; }
+    .notify-success { max-width: 460px; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    @media (max-width: 420px) {
+      .notify-row { flex-direction: column; }
+      .notify-submit { justify-content: center; }
+    }
 </style>
   <link rel="stylesheet" href="/css/faq.css" />
   <script type="application/ld+json">
@@ -1317,10 +1362,10 @@
       },
       {
         "@type": "Question",
-        "name": "When does the card mail?",
+        "name": "When is the next Community Card?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The card mails as soon as all 16 spots are sold. I won't promise a date until the last spot is filled, and I'll let you know as soon as it's headed to the post office."
+          "text": "The first Community Card mailed in December 2026 and sold out. There's no date for the next one yet. Leave your email above and I'll let you know if it comes back."
         }
       },
       {
@@ -1328,7 +1373,7 @@
         "name": "What if my category is already taken?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Only one business per category gets on the card, so you'll never share it with a competitor. If your category is taken, I'll put you first in line for the next card. Taken categories are marked on the card layout above."
+          "text": "Only one business per category gets on the card, so you'll never share it with a competitor. If your category is taken, I'll put you first in line for the next card."
         }
       },
       {
@@ -1414,6 +1459,8 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="/css/card-status.css" />
+  <script src="/js/card-status.js" defer></script>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -1425,6 +1472,10 @@
 <!-- ════════════════════════════════════════════════
      HEADER
 ════════════════════════════════════════════════ -->
+<!-- Now booking banner: text and link come from /js/card-status.js -->
+<a href="/spotlight#claim-your-spot" class="sl-now-booking" data-sl-banner>
+  <strong>Now booking:</strong> <span data-sl-banner-text>the January 2027 Spotlight. 10,000+ homes across Saline County. Reserve your spot by January&nbsp;22.</span><span class="sl-now-booking-arrow" aria-hidden="true">&rarr;</span>
+</a>
 <header class="site-header">
   <div class="container">
     <div class="header-inner">
@@ -1513,7 +1564,7 @@
           </li>
 
           <li class="nav-item nav-advertise">
-            <a href="/community-card.html" class="nav-link nav-spotlight">
+            <a href="/spotlight.html" class="nav-link nav-spotlight" data-sl-nav-advertise>
               Advertise
               <svg class="chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                 <path d="M2 4.5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1521,8 +1572,9 @@
             </a>
             <div class="mega-drop mega-drop-right" role="menu">
               <ul>
-                <li><a href="/community-card.html" role="menuitem"><span class="drop-title">Saline Local Community Card</span><span class="drop-sub">4,920 Benton homes &middot; $250 per spot</span></a></li>
-                <li><a href="/spotlight.html" role="menuitem"><span class="drop-title">Saline Local Spotlight</span><span class="drop-sub">10,000 homes &middot; from $300</span></a></li>
+                <li data-sl-nav-card="spotlight"><a href="/spotlight.html" role="menuitem"><span class="drop-title">Saline Local Spotlight <span class="sl-booking-badge" data-sl-booking-badge="spotlight">Booking</span></span><span class="drop-sub">10,000 homes &middot; from $300</span></a></li>
+                <li data-sl-nav-card="community-card" hidden><a href="/community-card.html" role="menuitem"><span class="drop-title">Saline Local Community Card <span class="sl-booking-badge" data-sl-booking-badge="community-card">Booking</span></span><span class="drop-sub">4,920 Benton homes &middot; $250 per spot</span></a></li>
+                <li><a href="/past-cards.html" role="menuitem"><span class="drop-title">Past Cards</span><span class="drop-sub">Every card we've mailed</span></a></li>
               </ul>
             </div>
           </li>
@@ -1554,20 +1606,9 @@
     <li><a href="/health.html">Health &amp; Beauty</a></li>
   </ul>
   <p class="mobile-section-label">Advertise</p>
-  <a href="/community-card.html" class="mobile-spotlight-link">Community Card &middot; $250</a>
-  <a href="/spotlight.html" class="mobile-spotlight-link">Spotlight Mailer &middot; from $300</a>
+  <a href="/spotlight.html" class="mobile-spotlight-link" data-sl-nav-card="spotlight">Spotlight Mailer &middot; from $300 <span class="sl-booking-badge" data-sl-booking-badge="spotlight">Booking</span></a>
+  <a href="/community-card.html" class="mobile-spotlight-link" data-sl-nav-card="community-card" hidden>Community Card &middot; $250 <span class="sl-booking-badge" data-sl-booking-badge="community-card">Booking</span></a>
 </nav>
-
-
-<!-- ════════════════════════════════════════════════
-     SOLD OUT BANNER (Community Card #1 sold out Nov 19, 2026)
-════════════════════════════════════════════════ -->
-<section class="sold-out-banner" aria-label="Community Card #1 is sold out">
-  <div class="sold-out-banner-inner">
-    <span class="sold-out-badge">Sold Out</span>
-    <p><strong>Community Card #1 is sold out!</strong> Thank you to the 16 local businesses on this card. <a href="#waitlist">Join the waitlist</a> to get first shot at your category on the next one.</p>
-  </div>
-</section>
 
 
 <!-- ════════════════════════════════════════════════
@@ -1575,11 +1616,16 @@
 ════════════════════════════════════════════════ -->
 <section class="spotlight-cta" aria-labelledby="spotlight-hero-heading">
   <div class="spotlight-cta-inner">
+    <span class="sl-hero-tag is-sold-out" data-sl-show="community-card:between-editions">Sold out</span>
+    <span class="sl-hero-tag" data-sl-show="community-card:booking" hidden>Now booking: <span data-sl-text="community-card.edition"></span> card. Reserve by <span data-sl-text="community-card.reserveByShort"></span>.</span>
     <span class="cta-eyebrow">The Saline Local Community Card</span>
     <h1 id="spotlight-hero-heading">Reach 4,920 Benton Homes for $250</h1>
     <p>The Saline Local Community Card is a shared postcard built for small local businesses. One size, one price, and your business goes out to 4,920 homes in Benton without a big ad budget.</p>
-    <a href="#waitlist" class="btn-amber-lg">
+    <a href="#waitlist" class="btn-amber-lg" data-sl-show="community-card:between-editions">
       Join the Waitlist
+    </a>
+    <a href="#claim-your-spot" class="btn-amber-lg" data-sl-show="community-card:booking" hidden>
+      Claim Your Spot
     </a>
   </div>
 </section>
@@ -1599,15 +1645,38 @@
         Every ad on the card is the same size, and only one business per category gets a spot. When a neighbor pulls the card out of their mailbox, you're the only one in your line of work they'll see on it.
       </p>
     </div>
-    <div class="card-specs" aria-label="Community Card at a glance">
-      <span class="card-specs-title">The card at a glance</span>
-      <div><span class="card-spec-num">6.5" × 12"</span><span class="card-spec-label">Full color, both sides</span></div>
-      <div><span class="card-spec-num">4,920</span><span class="card-spec-label">Benton homes</span></div>
-      <div><span class="card-spec-num">16</span><span class="card-spec-label">Equal ad spots, 8 per side</span></div>
-      <div class="card-spec-price"><span class="card-spec-num">$250</span><span class="card-spec-label">Per spot, 5&cent; per home</span></div>
+    <div class="hero-mailer-flip">
+      <button type="button" class="flip-card flip-card-button flip-card-wide" id="heroFlipCard" aria-label="Flip the card to see the other side">
+        <span class="flip-card-inner">
+          <img class="flip-card-face flip-card-front" id="heroCardFront" src="/images/community-card-2026-12-front.jpg" alt="One side of the December 2026 Saline Local Community Card: eight ads from local businesses, including a florist, an electrician, an insurance agency and an eye care practice, around a center strip with the Community Card logo and postage indicia" width="1600" height="866" />
+          <img class="flip-card-face flip-card-back" id="heroCardBack" src="/images/community-card-2026-12-back.jpg" alt="Other side of the December 2026 Saline Local Community Card: eight more local business ads, including heating and air, gutters, primary care, dog grooming and real estate, around the same center strip" width="1600" height="866" />
+        </span>
+      </button>
+      <p class="flip-hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        Tap to flip
+      </p>
+      <p class="proof-caption">The December 2026 Community Card. Mailed to roughly 5,000 Benton homes, featuring 16 local businesses. <a href="/past-cards.html">See all past cards</a></p>
     </div>
   </div>
-  
+  <script>
+    (function () {
+      var card = document.getElementById('heroFlipCard');
+      var front = document.getElementById('heroCardFront');
+      var back = document.getElementById('heroCardBack');
+      function update() {
+        var isBack = card.classList.contains('is-flipped');
+        card.setAttribute('aria-describedby', isBack ? 'heroCardBack' : 'heroCardFront');
+        front.setAttribute('aria-hidden', isBack);
+        back.setAttribute('aria-hidden', !isBack);
+      }
+      card.addEventListener('click', function () {
+        card.classList.toggle('is-flipped');
+        update();
+      });
+      update();
+    })();
+  </script>
 </section>
 
 
@@ -1676,7 +1745,8 @@
 <!-- ════════════════════════════════════════════════
      AVAILABILITY
 ════════════════════════════════════════════════ -->
-<section class="availability">
+<!-- Booking state: shown only while the Community Card is booking (js/card-status.js) -->
+<section class="availability" data-sl-show="community-card:booking" hidden>
   <div class="container">
     <span class="availability-eyebrow"><span>Sold Out &middot; Targeting <span style="white-space: nowrap">Nov&ndash;Dec 2026</span></span></span>
     <h2>Every Spot on the First Saline Local Community Card Is Sold</h2>
@@ -1846,7 +1916,8 @@
 <!-- ════════════════════════════════════════════════
      COMPARE NOTE
 ════════════════════════════════════════════════ -->
-<section class="compare-note" aria-label="Compare with the Spotlight">
+<!-- Shown only while both cards are booking (js/card-status.js) -->
+<section class="compare-note" aria-label="Compare with the Spotlight" data-sl-show="community-card:booking spotlight:booking" hidden>
   <div class="container">
     <p>Want to reach twice as many homes? The <a href="/spotlight.html">Saline Local Spotlight</a> is our 9"×12" card, mailed to 10,000 homes with Small, Medium, and Large ad sizes.</p>
   </div>
@@ -1897,12 +1968,12 @@
         <div class="faq-answer"><p>It goes to roughly 5,000 homes in Benton. We use USPS Every Door Direct Mail, so every home on the selected mail routes gets a card. You don't need a mailing list.</p></div>
       </details>
       <details class="faq-item" name="faq-community-card">
-        <summary>When does the card mail?<span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>The card mails as soon as all 16 spots are sold. I won't promise a date until the last spot is filled, and I'll let you know as soon as it's headed to the post office.</p></div>
+        <summary>When is the next Community Card?<span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p>The first Community Card mailed in December 2026 and sold out. There's no date for the next one yet. Leave your email above and I'll let you know if it comes back.</p></div>
       </details>
       <details class="faq-item" name="faq-community-card">
         <summary>What if my category is already taken?<span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>Only one business per category gets on the card, so you'll never share it with a competitor. If your category is taken, I'll put you first in line for the next card. Taken categories are marked on the card layout above.</p></div>
+        <div class="faq-answer"><p>Only one business per category gets on the card, so you'll never share it with a competitor. If your category is taken, I'll put you first in line for the next card.</p></div>
       </details>
       <details class="faq-item" name="faq-community-card">
         <summary>Can you hold a spot for me?<span class="faq-icon" aria-hidden="true"></span></summary>
@@ -1950,73 +2021,88 @@
 
 
 <!-- ════════════════════════════════════════════════
-     FINAL CTA — waitlist form (Card #1 sold out Nov 19, 2026)
+     CLAIM / BRIDGE. Both states live inside #claim-your-spot so old links land
+     on whichever one is showing. js/card-status.js shows one and hides the other.
 ════════════════════════════════════════════════ -->
-<section class="final-cta" id="waitlist" aria-labelledby="waitlist-heading">
-  <span id="claim-your-spot" aria-hidden="true"></span>
-  <div class="final-cta-inner">
-    <h2 id="waitlist-heading">Join the Waitlist</h2>
-    <p>Community Card #1 is sold out. Join the waitlist and I'll reach out before the next card opens, so you get first shot at your category.</p>
+<div id="claim-your-spot">
 
-    <form class="claim-form-card" id="community-card-waitlist-form" name="community-card-waitlist" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
-      <input type="hidden" name="form-name" value="community-card-waitlist" />
+<!-- Between editions: point to the card that's booking -->
+<section class="final-cta" aria-labelledby="bridge-heading" data-sl-show="community-card:between-editions">
+  <div class="final-cta-inner">
+    <h2 id="bridge-heading">The Community Card is sold out. The Spotlight is booking now.</h2>
+    <p>The Saline Local Spotlight is our 9 by 12 inch card. It goes to 10,000+ homes and businesses across Saline County, with only one business per category. Ads start at $300, design is included, and every advertiser gets a free feature page on salinelocal.com. The <span data-sl-text="spotlight.editionMonth">January</span> card mails in <span data-sl-text="spotlight.mailWindowShort">late January</span>, and spots close <span data-sl-text="spotlight.reserveByShort">January 22</span>.</p>
+    <a href="/spotlight#claim-your-spot" class="btn-amber-lg">Claim your Spotlight spot</a>
+
+    <div class="notify-block" id="waitlist">
+      <p class="notify-lead">Want to know if the Community Card comes back? Leave your email and I'll let you know.</p>
+      <form class="notify-form" id="community-card-waitlist-form" name="community-card-waitlist" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="community-card-waitlist" />
+        <p class="hidden" style="display:none"><label>Don't fill this out if you're human: <input name="bot-field" /></label></p>
+        <div class="notify-row">
+          <label for="notify-email" class="sr-only">Email</label>
+          <input type="email" id="notify-email" name="Email" autocomplete="email" placeholder="you@example.com" required />
+          <button type="submit" class="btn notify-submit">Notify me</button>
+        </div>
+        <p class="form-error" role="alert">Something went wrong. Please try again, or call <a href="tel:+15015022279">(501) 502-2279</a>.</p>
+      </form>
+      <div class="form-success notify-success" role="status">Thanks! I'll let you know if the Community Card comes back. – Chris</div>
+    </div>
+  </div>
+</section>
+
+<!-- Booking: claim form (Netlify form "community-card-claim") -->
+<section class="final-cta" aria-labelledby="claim-heading" data-sl-show="community-card:booking" hidden>
+  <div class="final-cta-inner">
+    <h2 id="claim-heading">Claim Your Spot</h2>
+    <p>Spots on the next Community Card are limited. Fill out the form below to get started.</p>
+
+    <form class="claim-form-card" id="community-card-claim-form" name="community-card-claim" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="community-card-claim" />
       <p class="hidden" style="display:none"><label>Don't fill this out if you're human: <input name="bot-field" /></label></p>
       <div class="claim-form-row">
         <div class="claim-form-field">
-          <label for="first-name">First Name</label>
-          <input type="text" id="first-name" name="First Name" autocomplete="given-name" required />
+          <label for="cc-first-name">First Name</label>
+          <input type="text" id="cc-first-name" name="First Name" autocomplete="given-name" required />
         </div>
         <div class="claim-form-field">
-          <label for="last-name">Last Name</label>
-          <input type="text" id="last-name" name="Last Name" autocomplete="family-name" required />
-        </div>
-      </div>
-      <div class="claim-form-row">
-        <div class="claim-form-field">
-          <label for="business-name">Business Name</label>
-          <input type="text" id="business-name" name="Business Name" autocomplete="organization" required />
-        </div>
-        <div class="claim-form-field">
-          <label for="business-category">Business Category</label>
-          <input type="text" id="business-category" name="Business Category" placeholder="e.g. Plumbing, HVAC" required />
+          <label for="cc-last-name">Last Name</label>
+          <input type="text" id="cc-last-name" name="Last Name" autocomplete="family-name" required />
         </div>
       </div>
       <div class="claim-form-row">
         <div class="claim-form-field">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="Email" autocomplete="email" required />
+          <label for="cc-business-name">Business Name</label>
+          <input type="text" id="cc-business-name" name="Business Name" autocomplete="organization" required />
         </div>
         <div class="claim-form-field">
-          <label for="phone">Phone <span class="claim-form-optional">(optional)</span></label>
-          <input type="tel" id="phone" name="Phone" autocomplete="tel" />
+          <label for="cc-business-category">Business Category</label>
+          <input type="text" id="cc-business-category" name="Business Category" placeholder="e.g. Plumbing, HVAC" required />
+        </div>
+      </div>
+      <div class="claim-form-row">
+        <div class="claim-form-field">
+          <label for="cc-email">Email</label>
+          <input type="email" id="cc-email" name="Email" autocomplete="email" required />
+        </div>
+        <div class="claim-form-field">
+          <label for="cc-phone">Phone <span class="claim-form-optional">(optional)</span></label>
+          <input type="tel" id="cc-phone" name="Phone" autocomplete="tel" />
         </div>
       </div>
       <div class="claim-form-field">
-        <label for="message">Message <span class="claim-form-optional">(optional)</span></label>
-        <textarea id="message" name="Message" rows="4"></textarea>
+        <label for="cc-message">Message <span class="claim-form-optional">(optional)</span></label>
+        <textarea id="cc-message" name="Message" rows="4"></textarea>
       </div>
       <p class="form-error" role="alert">Something went wrong. Please try again, or call <a href="tel:+15015022279">(501) 502-2279</a>.</p>
-      <button type="submit" class="btn btn-amber-lg claim-form-submit">Join the Waitlist</button>
+      <button type="submit" class="btn btn-amber-lg claim-form-submit">Send</button>
     </form>
-    <div class="form-success" role="status">You're on the list! I'll reach out before the next card opens so you get first shot at your category. – Chris</div>
+    <div class="form-success" role="status">Thanks! I'll be in touch soon about claiming your spot. – Chris</div>
 
     <p class="final-cta-note">Prefer to call? <a href="tel:+15015022279">(501) 502-2279</a>.</p>
   </div>
 </section>
 
-<!-- Retired form, kept only so Netlify keeps detecting "community-card-claim" and its
-     submission history. Hidden, never shown, and not wired to any script. -->
-<form name="community-card-claim" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" hidden aria-hidden="true" style="display:none">
-  <input type="hidden" name="form-name" value="community-card-claim" />
-  <input name="bot-field" />
-  <input type="text" name="First Name" />
-  <input type="text" name="Last Name" />
-  <input type="text" name="Business Name" />
-  <input type="text" name="Business Category" />
-  <input type="email" name="Email" />
-  <input type="tel" name="Phone" />
-  <textarea name="Message"></textarea>
-</form>
+</div>
 
 
 <!-- ════════════════════════════════════════════════
@@ -2089,6 +2175,7 @@
           <li><a href="/get-featured.html">Get Listed (Free)</a></li>
           <li><a href="/spotlight.html">Spotlight Mailer</a></li>
           <li><a href="/community-card.html">Community Card</a></li>
+          <li><a href="/past-cards.html">Past Cards</a></li>
           <li><a href="/about.html">About Saline Local</a></li>
           <li><a href="/contact.html">Contact Chris</a></li>
         </ul>
@@ -2216,6 +2303,7 @@
   }
 
   initNetlifyForm(document.getElementById('community-card-waitlist-form'));
+  initNetlifyForm(document.getElementById('community-card-claim-form'));
 </script>
 
 </body>
