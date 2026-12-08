@@ -318,7 +318,8 @@
     }
     .cta-eyebrow {
       display: inline-block;
-      font-size: 0.7rem;
+      /* Scales with the headline: 12px on phones, ~14px on desktop */
+      font-size: clamp(0.75rem, 1.35vw, 0.875rem);
       font-weight: 800;
       letter-spacing: 0.2em;
       text-transform: uppercase;
@@ -339,6 +340,22 @@
       color: rgba(255,255,255,0.68);
       line-height: 1.75;
       margin-bottom: 36px;
+    }
+    /* Price line: headline serif in gold, ~62% of the headline size */
+    .spotlight-cta .cta-price {
+      font-family: var(--font-heading);
+      font-size: clamp(1.125rem, 2.25vw, 1.75rem);
+      font-weight: 900;
+      color: var(--amber-light);
+      line-height: 1.25;
+      margin: -4px 0 12px;
+    }
+    .spotlight-cta .cta-support {
+      font-size: 1rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.5;
+      margin-bottom: 32px;
     }
     .btn-amber-lg {
       display: inline-flex;
@@ -476,6 +493,64 @@
       font-weight: 900;
       color: var(--ink);
       line-height: 1.25;
+    }
+
+    /* Heading sits close to the body copy below it */
+    .icon-grid-header.is-tight { margin-bottom: 20px; }
+
+    /* ── SECTION COPY (story sections + How It Works) ─── */
+    .section-copy {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .section-copy p {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.78;
+    }
+    .section-copy p + p { margin-top: 14px; }
+    .section-copy strong { color: var(--pine); }
+    .section-copy.has-grid-below { margin-bottom: 44px; }
+
+    .section-list { margin-top: 18px; }
+    .section-list li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .section-list li + li { margin-top: 10px; }
+    .section-list li::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 0.68em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    /* Closing callout: cream panel with a gold left border */
+    .section-callout {
+      max-width: 640px;
+      margin: 32px auto 0;
+      padding: 28px 32px;
+      background: var(--cream);
+      border-left: 4px solid var(--amber-light);
+      border-radius: var(--radius);
+    }
+    .section-callout p {
+      font-family: var(--font-heading);
+      font-size: clamp(1.125rem, 2.2vw, 1.3125rem);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .section-callout p + .btn-amber-lg { margin-top: 22px; }
+    @media (max-width: 520px) {
+      .section-callout { padding: 24px 20px; }
     }
 
     .trust-grid {
@@ -1508,14 +1583,31 @@
     <span class="sl-hero-tag" data-sl-show="spotlight:booking">Now booking: <span data-sl-text="spotlight.edition">January 2027</span> card. Reserve by <span data-sl-text="spotlight.reserveByShort">January 22</span>.</span>
     <span class="sl-hero-tag is-sold-out" data-sl-show="spotlight:between-editions" hidden>Sold out</span>
     <span class="cta-eyebrow">The Saline Local Spotlight</span>
-    <h1 id="spotlight-hero-heading">Get Your Business in Front of 10,000 Saline County Homes</h1>
-    <p>Need a budget-friendly way to connect with local customers? The Spotlight is a direct-mail postcard that puts your business in front of 10,000 Saline County homes — no massive ad budget required.</p>
+    <h1 id="spotlight-hero-heading">Your Business in 10,000 Saline County Homes</h1>
+    <p class="cta-price">Starting at $300</p>
+    <p class="cta-support">No Competitors. No Crowded Page. No Contracts.</p>
     <a href="#claim-your-spot" class="btn-amber-lg" data-sl-show="spotlight:booking">
-      Claim Your Spot
+      Claim Your Spot on the Card
     </a>
     <a href="/community-card#claim-your-spot" class="btn-amber-lg" data-sl-show="spotlight:between-editions" hidden>
       See the Card That's Booking Now
     </a>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     THE PROBLEM
+════════════════════════════════════════════════ -->
+<section class="icon-grid-section" aria-labelledby="problem-heading">
+  <div class="container">
+    <div class="icon-grid-header is-tight">
+      <h2 id="problem-heading">You shouldn't have to pay thousands of dollars to get found by people in your own backyard.</h2>
+    </div>
+    <div class="section-copy">
+      <p>Mailing 10,000 postcards on your own runs $3,500 or more. Running paid ads keeps getting more expensive, and Facebook groups are shutting down self-promotion. That leaves most good local businesses stuck relying mostly on word of mouth.</p>
+      <p>Plenty of business owners here in Saline County have been burned by overpriced ads or getting stuck in contracts. We're bringing local business owners together so we can reach people in our community without needing a huge ad budget.</p>
+    </div>
   </div>
 </section>
 
@@ -1575,9 +1667,18 @@
 ════════════════════════════════════════════════ -->
 <section class="icon-grid-section is-cream" aria-labelledby="features-heading">
   <div class="container">
-    <div class="icon-grid-header">
-      <span class="icon-grid-eyebrow">What's Included</span>
-      <h2 id="features-heading">Everything You Need, Nothing You Don't</h2>
+    <div class="icon-grid-header is-tight">
+      <span class="icon-grid-eyebrow">The Answer</span>
+      <h2 id="features-heading">How the Saline Local Spotlight Works</h2>
+    </div>
+    <div class="section-copy has-grid-below">
+      <p>The Saline Local Spotlight puts your business on a giant, glossy 9" × 12" postcard mailed to 10,000 Saline County homes.</p>
+      <ul class="section-list">
+        <li><strong>Starting at $300:</strong> Up to 16 local businesses split the printing and postage, dropping your cost to about 3 cents a home.</li>
+        <li><strong>One business per category:</strong> Your competitors are locked out of the card.</li>
+        <li><strong>Done for you:</strong> We handle the ad design, printing, and mailing. You approve the proof before anything prints.</li>
+        <li><strong>No contracts:</strong> Pay once for one mailing.</li>
+      </ul>
     </div>
 
     <div class="trust-grid is-five">
@@ -1627,6 +1728,27 @@
         <h3>NO Contracts</h3>
       </div>
 
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     THE OUTCOME
+════════════════════════════════════════════════ -->
+<section class="icon-grid-section" aria-labelledby="outcome-heading">
+  <div class="container">
+    <div class="icon-grid-header is-tight">
+      <h2 id="outcome-heading">Now people who need your help, but didn't know your name, realize you're there.</h2>
+    </div>
+    <div class="section-copy">
+      <p>You reach homeowners outside of your normal word-of-mouth network. Out of 10,000 homes, it usually only takes one or two new customers to make the card profitable.</p>
+    </div>
+    <div class="section-callout">
+      <p>Word-of-mouth referrals are just one slice of your local market. Use this mailer to reach the rest of it.</p>
+      <a href="#claim-your-spot" class="btn-amber-lg" data-sl-show="spotlight:booking">
+        Claim Your Spot on the Card
+      </a>
     </div>
   </div>
 </section>
