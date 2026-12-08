@@ -330,9 +330,15 @@
       font-size: 0.9375rem;
       font-weight: 700;
       color: var(--ink);
-      margin-bottom: 3px;
       line-height: 1.3;
+      /* Name, then the Verified pill on its own line, flush left */
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 6px;
     }
+    .biz-name .status-pill { margin-left: 0; }
     .biz-location {
       font-size: 0.75rem;
       font-weight: 600;
@@ -929,8 +935,7 @@
 
       <article class="biz-card" data-town="Benton">
         <div class="biz-banner">
-          <!-- Placeholder until photo arrives (card spec: 1110 x 390) -->
-          <div class="biz-banner-placeholder" style="background:linear-gradient(135deg, #1E3A2F 0%, #141F1A 100%);"></div>
+          <img src="/images/community-first-insurance-partners-card.jpg" alt="Richard and Wendy Dennie of Community First Insurance Partners, with photos of their team at community events" class="biz-banner-bg" style="object-fit:cover;width:100%;height:100%;" />
           <span class="biz-cat-tag">Medicare &amp; Insurance</span>
         </div>
         <div class="biz-card-body">
