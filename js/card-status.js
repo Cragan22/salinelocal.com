@@ -19,9 +19,9 @@ var SL_CARD_SETTINGS = {
       // "booking" or "between-editions"
       status: "booking",
       // Cards are named for the month they land in homes.
-      edition: "January 2027",
+      edition: "February 2027",
       reserveBy: "January 22, 2027",
-      mailWindow: "late January 2027",
+      mailWindow: "early February 2027",
       reach: "10,000+ homes across Saline County",
 
       // Sold spots on the 9x12 layout. Add one line per sold spot:
