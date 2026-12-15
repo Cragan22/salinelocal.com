@@ -942,7 +942,9 @@
           <input type="hidden" name="Stripe Session" id="ad-session" value="" />
           <p class="hidden" style="display:none"><label>Don't fill this out if you're human: <input name="bot-field" /></label></p>
 
-          <div class="gf-form-field">
+          <!-- Filled from ?ad= after Stripe checkout. The dropdown is only for visits without it. -->
+          <input type="hidden" name="Ad Purchased" id="ad-product-hidden" value="" disabled />
+          <div class="gf-form-field" id="ad-product-field">
             <label for="ad-product">Which ad did you buy?</label>
             <select id="ad-product" name="Ad Purchased" required>
               <option value="">Select one</option>
@@ -950,6 +952,7 @@
               <option value="Spotlight Large">Spotlight, Large</option>
               <option value="Spotlight Medium">Spotlight, Medium</option>
               <option value="Spotlight Small">Spotlight, Small</option>
+              <option value="Directory listing">Directory listing</option>
             </select>
           </div>
 
@@ -1204,17 +1207,26 @@
     });
   }
 
-  /* Prefill from the Stripe redirect: ?ad=community-card&session_id=... */
+  /* Prefill from the Stripe redirect: ?ad=spotlight-small&session_id=...
+     A known ad goes in the hidden field and the dropdown is turned off,
+     so only one "Ad Purchased" value is sent. */
   (function () {
     const params = new URLSearchParams(window.location.search);
     const adMap = {
       'community-card': 'Community Card',
       'spotlight-large': 'Spotlight Large',
       'spotlight-medium': 'Spotlight Medium',
-      'spotlight-small': 'Spotlight Small'
+      'spotlight-small': 'Spotlight Small',
+      'directory': 'Directory listing'
     };
     const ad = adMap[params.get('ad')];
-    if (ad) document.getElementById('ad-product').value = ad;
+    if (ad) {
+      const hidden = document.getElementById('ad-product-hidden');
+      hidden.value = ad;
+      hidden.disabled = false;
+      document.getElementById('ad-product').disabled = true;
+      document.getElementById('ad-product-field').style.display = 'none';
+    }
     const session = params.get('session_id');
     if (session) document.getElementById('ad-session').value = session;
   })();

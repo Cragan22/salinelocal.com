@@ -1,3 +1,5 @@
 .DS_Store
 .impeccable/
 *.psd
+# Written by build-sitemap.py on every deploy
+sitemap.xml

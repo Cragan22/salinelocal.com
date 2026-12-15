@@ -1261,6 +1261,51 @@
       flex-shrink: 0;
     }
 
+    /* Directory side: three Small-size blocks at the top left (4 listings each),
+       with the title centered above them. The Medium moves to the right column. */
+    .sp-face.has-directory {
+      grid-template-rows: 0.4fr 1.9125fr 2.4375fr 1.25fr 2.4375fr 2.4375fr;
+      grid-template-areas:
+        "dt dt m1"
+        "d1 d2 m1"
+        "d1 s1 m1"
+        "strip strip strip"
+        "l1 l1 s5"
+        "l1 l1 s6";
+    }
+    .sp-dir-title {
+      grid-area: dt;
+      align-self: center;
+      font-family: var(--font-heading);
+      font-size: 4.6cqw;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--pine);
+      white-space: nowrap;
+    }
+    .sp-dir {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      min-width: 0;
+      min-height: 0;
+      padding: 0.8cqw;
+      border: 1px solid var(--pine);
+      border-radius: 1.4cqw;
+      background: var(--white);
+      line-height: 1.08;
+    }
+    .sp-dir-1 { grid-area: d1; }
+    .sp-dir-2 { grid-area: d2; }
+    .sp-dir b { display: block; font-size: 2.15cqw; font-weight: 800; text-transform: uppercase; color: var(--pine); white-space: nowrap; }
+    .sp-dir span { display: block; font-size: 2.1cqw; color: var(--muted); white-space: nowrap; }
+
+    /* Directory section */
+    .directory-cta { margin-top: 28px; text-align: center; }
+    .directory-card { text-align: center; }
+    .directory-card .sp-flip { max-width: 560px; margin: 44px auto 0; container-type: inline-size; }
+    .directory-note { max-width: 560px; margin: 20px auto 0; font-size: 16px; color: var(--muted); line-height: 1.7; }
+
     /* Caption under the printed card flip */
     .proof-caption {
       margin-top: 10px;
@@ -1283,7 +1328,7 @@
         "name": "What's the difference between Small, Medium, and Large?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A Small ad is 2.75 by 2.4375 inches for $300. A Medium ad is 2.75 by 5 inches for $550. A Large ad is 5.625 by 5 inches for $900. Every size is full color and goes to the same 10,000 homes."
+          "text": "A Small ad is 2.75 by 2.4375 inches for $300. A Medium ad is 2.75 by 5 inches for $550. A Large ad is 5.625 by 5 inches for $900. Every size is full color and goes to the same 10,000 homes. There's also a Directory listing ($100), which shows your business name, phone number and address."
         }
       },
       {
@@ -1765,18 +1810,19 @@
     <div class="spot-counter">
       <div class="spot-stat is-available">
         <span class="spot-stat-dot" aria-hidden="true"></span>
-        <div><span class="spot-stat-num" id="spAvailableCount">16</span><span class="spot-stat-label">Available</span></div>
+        <div><span class="spot-stat-num" id="spAvailableCount">11</span><span class="spot-stat-label">Available</span></div>
       </div>
       <div class="spot-stat">
         <span class="spot-stat-dot" aria-hidden="true"></span>
-        <div><span class="spot-stat-num" id="spSoldCount">0</span><span class="spot-stat-label">Sold</span></div>
+        <div><span class="spot-stat-num" id="spSoldCount">2</span><span class="spot-stat-label">Sold</span></div>
       </div>
     </div>
     <!-- ═══ END SPOT COUNTER ═══ -->
 
-    <!-- ═══ SPOT LAYOUT: the 9x12 card, drawn true to size. Each side has 8 spots:
-         s1-s6 (Small), m1 (Medium), l1 (Large). /js/card-status.js redraws the spots
-         from its settings; the markup here is the default (nothing sold). -->
+    <!-- ═══ SPOT LAYOUT: the 9x12 card, drawn true to size. One side has 8 spots:
+         s1-s6 (Small), m1 (Medium), l1 (Large). The other has the Directory in place of
+         three Smalls, which leaves 5: s1, s5, s6, m1, l1. /js/card-status.js redraws the
+         spots from its settings; the markup here matches them as of February 2027. -->
     <div class="flip-card sp-flip" id="spotsFlipCard">
       <div class="flip-card-inner">
         <div class="flip-card-face flip-card-front sp-face" id="spFront" data-sp-face aria-label="One side of the February card">
@@ -1795,12 +1841,26 @@
           <div class="sp-slot sp-slot-s" data-sp-slot="front-s5" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="front-s5"><strong>Small</strong><small>$300</small><span class="sp-dims">2.75&quot; &times; 2.4375&quot;</span></div></div>
           <div class="sp-slot sp-slot-s" data-sp-slot="front-s6" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="front-s6"><strong>Small</strong><small>$300</small><span class="sp-dims">2.75&quot; &times; 2.4375&quot;</span></div></div>
         </div>
-        <div class="flip-card-face flip-card-back sp-face" id="spBack" data-sp-face aria-label="Other side of the February card">
+        <div class="flip-card-face flip-card-back sp-face has-directory" id="spBack" data-sp-face aria-label="Other side of the February card, with the Saline Local Directory">
+          <div class="sp-dir-title">Saline Local Directory</div>
+          <ul class="sp-dir sp-dir-1">
+            <li><b>Auto Repair</b><span>Your business here</span></li>
+            <li><b>Bakery &amp; Cafe</b><span>Your business here</span></li>
+            <li><b>Barbershop</b><span>Your business here</span></li>
+            <li><b>Dentist</b><span>Your business here</span></li>
+            <li><b>Eye Care</b><span>Your business here</span></li>
+            <li><b>Florist</b><span>Your business here</span></li>
+            <li><b>Gym</b><span>Your business here</span></li>
+            <li><b>Heating &amp; Cooling</b><span>Your business here</span></li>
+          </ul>
+          <ul class="sp-dir sp-dir-2">
+            <li><b>Insurance</b><span>Your business here</span></li>
+            <li><b>Pet Grooming</b><span>Your business here</span></li>
+            <li><b>Plumbing</b><span>Your business here</span></li>
+            <li><b>Restaurant</b><span>Your business here</span></li>
+          </ul>
           <div class="sp-slot sp-slot-s" data-sp-slot="back-s1" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="back-s1"><strong>Small</strong><small>$300</small><span class="sp-dims">2.75&quot; &times; 2.4375&quot;</span></div></div>
-          <div class="sp-slot sp-slot-s" data-sp-slot="back-s2" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="back-s2"><strong>Small</strong><small>$300</small><span class="sp-dims">2.75&quot; &times; 2.4375&quot;</span></div></div>
           <div class="sp-slot sp-slot-m" data-sp-slot="back-m1" data-sp-size="m"><div class="cc-spot sp-spot sp-m is-open" data-spot="back-m1"><strong>Medium</strong><small>$550</small><span class="sp-dims">2.75&quot; &times; 5&quot;</span></div></div>
-          <div class="sp-slot sp-slot-s" data-sp-slot="back-s3" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="back-s3"><strong>Small</strong><small>$300</small><span class="sp-dims">2.75&quot; &times; 2.4375&quot;</span></div></div>
-          <div class="sp-slot sp-slot-s" data-sp-slot="back-s4" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="back-s4"><strong>Small</strong><small>$300</small><span class="sp-dims">2.75&quot; &times; 2.4375&quot;</span></div></div>
           <div class="cc-strip sp-strip" aria-label="Mailing panel: Saline Local Spotlight logo, contact info, postal customer box and postage indicia">
             <span class="sp-strip-brand"><img class="cc-strip-logo" src="/images/logo.png" alt="Saline Local" /><span class="sp-strip-word">Spotlight</span></span>
             <span class="cc-strip-info">To be included in our next<br>Spotlight mailer visit:<br><b>salinelocal.com/spotlight</b><br>501.502.2279 &middot; chris@salinelocal.com</span>
@@ -1808,35 +1868,120 @@
             <span class="cc-indicia">PRSRT STD<br>ECRWSS<br>U.S.POSTAGE<br>PAID<br>EDDM RETAIL</span>
           </div>
           <div class="sp-slot sp-slot-l" data-sp-slot="back-l1" data-sp-size="l"><div class="cc-spot sp-spot sp-l is-open" data-spot="back-l1"><strong>Large</strong><small>$900</small><span class="sp-dims">5.625&quot; &times; 5&quot;</span></div></div>
-          <div class="sp-slot sp-slot-s" data-sp-slot="back-s5" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="back-s5"><strong>Small</strong><small>$300</small><span class="sp-dims">2.75&quot; &times; 2.4375&quot;</span></div></div>
-          <div class="sp-slot sp-slot-s" data-sp-slot="back-s6" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="back-s6"><strong>Small</strong><small>$300</small><span class="sp-dims">2.75&quot; &times; 2.4375&quot;</span></div></div>
+          <div class="sp-slot sp-slot-s" data-sp-slot="back-s5" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-sold" data-spot="back-s5"><strong>SOLD</strong><small>Home Decor</small></div></div>
+          <div class="sp-slot sp-slot-s" data-sp-slot="back-s6" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-sold" data-spot="back-s6"><strong>SOLD</strong><small>Electrician</small></div></div>
         </div>
       </div>
     </div>
-    <div class="flip-toggle" role="group" aria-label="Show side of mailer">
+    <div class="flip-toggle" role="group" aria-label="Show side of mailer" data-flip-for="spotsFlipCard">
       <button type="button" class="btn" data-side="front" aria-pressed="true">One Side</button>
       <button type="button" class="btn" data-side="back" aria-pressed="false">Other Side</button>
     </div>
     <!-- ═══ END SPOT LAYOUT ═══ -->
   </div>
-  <script>
-    (function () {
-      var card = document.getElementById('spotsFlipCard');
-      var front = card.querySelector('.flip-card-front');
-      var back = card.querySelector('.flip-card-back');
-      var buttons = document.querySelectorAll('.flip-toggle .btn');
-      function show(side) {
-        var isBack = side === 'back';
-        card.classList.toggle('is-flipped', isBack);
-        front.setAttribute('aria-hidden', isBack);
-        back.setAttribute('aria-hidden', !isBack);
-        buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.side === side); });
-      }
-      buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.side); }); });
-      show('front');
-    })();
-  </script>
 </section>
+
+
+<!-- ════════════════════════════════════════════════
+     DIRECTORY
+════════════════════════════════════════════════ -->
+<section class="icon-grid-section is-cream" id="directory" aria-labelledby="directory-heading" data-sl-show="spotlight:booking">
+  <div class="container">
+    <div class="icon-grid-header is-tight">
+      <h2 id="directory-heading">Get listed in the Saline Local Directory</h2>
+    </div>
+    <div class="section-copy">
+      <p>Not ready for a full ad? The Directory puts your business on the February card for $100. Your listing shows your business name, phone number and address, grouped by category so neighbors can find you fast.</p>
+      <p>Like every spot on the card, it's one business per category. Once your category is taken, it's gone for this issue.</p>
+      <p>The card reaches about 10,000 Saline County homes, and people keep it on the fridge. It's an easy way to be there when someone needs a plumber, a groomer or a great place to eat.</p>
+      <p>$100 for the February issue. No contract. Reserve by January 20.</p>
+    </div>
+    <div class="directory-cta">
+      <a href="https://buy.stripe.com/dRmbJ11u26fW8xS55B0Ba04" class="btn-amber-lg">Reserve my listing</a>
+    </div>
+
+    <!-- ═══ DIRECTORY ILLUSTRATION: the same card as the Live View above, opened to the
+         Directory side. data-sp-repeat keeps its spots out of the counter. Sold spots
+         come from /js/card-status.js. -->
+    <div class="directory-card">
+      <div class="flip-card sp-flip is-flipped" id="directoryFlipCard" data-sp-repeat>
+        <div class="flip-card-inner">
+        <div class="flip-card-face flip-card-front sp-face" data-sp-face aria-label="One side of the February card">
+          <div class="sp-slot sp-slot-s" data-sp-slot="front-s1" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="front-s1"><strong>Open</strong><small>Small $300</small></div></div>
+          <div class="sp-slot sp-slot-s" data-sp-slot="front-s2" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="front-s2"><strong>Open</strong><small>Small $300</small></div></div>
+          <div class="sp-slot sp-slot-m" data-sp-slot="front-m1" data-sp-size="m"><div class="cc-spot sp-spot sp-m is-open" data-spot="front-m1"><strong>Open</strong><small>Medium $550</small></div></div>
+          <div class="sp-slot sp-slot-s" data-sp-slot="front-s3" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="front-s3"><strong>Open</strong><small>Small $300</small></div></div>
+          <div class="sp-slot sp-slot-s" data-sp-slot="front-s4" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="front-s4"><strong>Open</strong><small>Small $300</small></div></div>
+          <div class="cc-strip sp-strip" aria-label="Mailing panel: Saline Local Spotlight logo, contact info, postal customer box and postage indicia">
+            <span class="sp-strip-brand"><img class="cc-strip-logo" src="/images/logo.png" alt="Saline Local" /><span class="sp-strip-word">Spotlight</span></span>
+            <span class="cc-strip-info">To be included in our next<br>Spotlight mailer visit:<br><b>salinelocal.com/spotlight</b><br>501.502.2279 &middot; chris@salinelocal.com</span>
+            <span class="cc-postal">Local<br>Postal Customer</span>
+            <span class="cc-indicia">PRSRT STD<br>ECRWSS<br>U.S.POSTAGE<br>PAID<br>EDDM RETAIL</span>
+          </div>
+          <div class="sp-slot sp-slot-l" data-sp-slot="front-l1" data-sp-size="l"><div class="cc-spot sp-spot sp-l is-open" data-spot="front-l1"><strong>Open</strong><small>Large $900</small></div></div>
+          <div class="sp-slot sp-slot-s" data-sp-slot="front-s5" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="front-s5"><strong>Open</strong><small>Small $300</small></div></div>
+          <div class="sp-slot sp-slot-s" data-sp-slot="front-s6" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="front-s6"><strong>Open</strong><small>Small $300</small></div></div>
+        </div>
+        <div class="flip-card-face flip-card-back sp-face has-directory" data-sp-face aria-label="Other side of the February card, with the Saline Local Directory">
+          <div class="sp-dir-title">Saline Local Directory</div>
+          <ul class="sp-dir sp-dir-1">
+            <li><b>Auto Repair</b><span>Your business here</span></li>
+            <li><b>Bakery &amp; Cafe</b><span>Your business here</span></li>
+            <li><b>Barbershop</b><span>Your business here</span></li>
+            <li><b>Dentist</b><span>Your business here</span></li>
+            <li><b>Eye Care</b><span>Your business here</span></li>
+            <li><b>Florist</b><span>Your business here</span></li>
+            <li><b>Gym</b><span>Your business here</span></li>
+            <li><b>Heating &amp; Cooling</b><span>Your business here</span></li>
+          </ul>
+          <ul class="sp-dir sp-dir-2">
+            <li><b>Insurance</b><span>Your business here</span></li>
+            <li><b>Pet Grooming</b><span>Your business here</span></li>
+            <li><b>Plumbing</b><span>Your business here</span></li>
+            <li><b>Restaurant</b><span>Your business here</span></li>
+          </ul>
+          <div class="sp-slot sp-slot-s" data-sp-slot="back-s1" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-open" data-spot="back-s1"><strong>Open</strong><small>Small $300</small></div></div>
+          <div class="sp-slot sp-slot-m" data-sp-slot="back-m1" data-sp-size="m"><div class="cc-spot sp-spot sp-m is-open" data-spot="back-m1"><strong>Open</strong><small>Medium $550</small></div></div>
+          <div class="cc-strip sp-strip" aria-label="Mailing panel: Saline Local Spotlight logo, contact info, postal customer box and postage indicia">
+            <span class="sp-strip-brand"><img class="cc-strip-logo" src="/images/logo.png" alt="Saline Local" /><span class="sp-strip-word">Spotlight</span></span>
+            <span class="cc-strip-info">To be included in our next<br>Spotlight mailer visit:<br><b>salinelocal.com/spotlight</b><br>501.502.2279 &middot; chris@salinelocal.com</span>
+            <span class="cc-postal">Local<br>Postal Customer</span>
+            <span class="cc-indicia">PRSRT STD<br>ECRWSS<br>U.S.POSTAGE<br>PAID<br>EDDM RETAIL</span>
+          </div>
+          <div class="sp-slot sp-slot-l" data-sp-slot="back-l1" data-sp-size="l"><div class="cc-spot sp-spot sp-l is-open" data-spot="back-l1"><strong>Open</strong><small>Large $900</small></div></div>
+          <div class="sp-slot sp-slot-s" data-sp-slot="back-s5" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-sold" data-spot="back-s5"><strong>SOLD</strong><small>Home Decor</small></div></div>
+          <div class="sp-slot sp-slot-s" data-sp-slot="back-s6" data-sp-size="s"><div class="cc-spot sp-spot sp-s is-sold" data-spot="back-s6"><strong>SOLD</strong><small>Electrician</small></div></div>
+        </div>
+        </div>
+      </div>
+      <div class="flip-toggle" role="group" aria-label="Show side of the card" data-flip-for="directoryFlipCard">
+        <button type="button" class="btn" data-side="back" aria-pressed="true">Directory Side</button>
+        <button type="button" class="btn" data-side="front" aria-pressed="false">Other Side</button>
+      </div>
+      <p class="directory-note">The Directory grows as listings sell. Each new block of 4 listings takes one Small spot, so open ad spots can go fast.</p>
+    </div>
+    <!-- ═══ END DIRECTORY ILLUSTRATION ═══ -->
+  </div>
+</section>
+
+<script>
+  /* Side buttons for the Live View and Directory cards */
+  document.querySelectorAll('[data-flip-for]').forEach(function (group) {
+    var card = document.getElementById(group.dataset.flipFor);
+    var front = card.querySelector('.flip-card-front');
+    var back = card.querySelector('.flip-card-back');
+    var buttons = group.querySelectorAll('.btn');
+    function show(side) {
+      var isBack = side === 'back';
+      card.classList.toggle('is-flipped', isBack);
+      front.setAttribute('aria-hidden', isBack);
+      back.setAttribute('aria-hidden', !isBack);
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.side === side); });
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.side); }); });
+    show(card.classList.contains('is-flipped') ? 'back' : 'front');
+  });
+</script>
 
 
 <!-- ════════════════════════════════════════════════
@@ -1936,7 +2081,7 @@
     <div class="faq-list">
       <details class="faq-item" name="faq-spotlight">
         <summary>What's the difference between Small, Medium, and Large?<span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>A Small ad is 2.75 by 2.4375 inches for $300. A Medium ad is 2.75 by 5 inches for $550. A Large ad is 5.625 by 5 inches for $900. Every size is full color and goes to the same 10,000 homes.</p></div>
+        <div class="faq-answer"><p>A Small ad is 2.75 by 2.4375 inches for $300. A Medium ad is 2.75 by 5 inches for $550. A Large ad is 5.625 by 5 inches for $900. Every size is full color and goes to the same 10,000 homes. There's also a Directory listing ($100), which shows your business name, phone number and address.</p></div>
       </details>
       <details class="faq-item" name="faq-spotlight">
         <summary>Which size should I choose?<span class="faq-icon" aria-hidden="true"></span></summary>
@@ -2055,6 +2200,7 @@
           <option value="Large ($900)">Large ($900)</option>
           <option value="Medium ($550)">Medium ($550)</option>
           <option value="Small ($300)">Small ($300)</option>
+          <option value="Directory listing ($100)">Directory listing ($100)</option>
           <option value="Not sure yet">Not sure yet</option>
         </select>
       </div>

@@ -41,7 +41,7 @@ soldSpots: {
 },
 ```
 
-Spot IDs on each side (same for `back-`):
+Spot IDs on the side without the Directory:
 
 | Position | ID |
 |---|---|
@@ -50,6 +50,17 @@ Spot IDs on each side (same for `back-`):
 | Top right, upper / lower Small | `front-s3` / `front-s4` |
 | Bottom left Large | `front-l1` |
 | Bottom right, upper / lower Small | `front-s5` / `front-s6` |
+
+The other side has the Directory at the top left, in place of three Smalls:
+
+| Position | ID |
+|---|---|
+| Below the Directory, middle Small | `back-s1` |
+| Top right Medium | `back-m1` |
+| Bottom left Large | `back-l1` |
+| Bottom right, upper / lower Small | `back-s5` / `back-s6` |
+
+The Directory is plain HTML in `spotlight.html` (search for `sp-dir`). It's drawn twice: in the Live View and in the Directory section. The Directory section's price, issue month, deadline and Stripe link are also plain text there, so update them for each edition.
 
 Use the category, never the business name. The counter above the layout updates itself.
 

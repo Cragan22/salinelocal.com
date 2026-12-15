@@ -1,6 +1,6 @@
 # salinelocal.com
 
-Plain static HTML site. No build step, not WordPress. GitHub repo Cragan22/salinelocal.com; pushing to `main` auto-deploys through Netlify (site shiny-sundae-68fd35).
+Plain static HTML site, not WordPress. The only build step is `build-sitemap.py`, which Netlify runs on every deploy (`netlify.toml`) to write `sitemap.xml`. New pages are added on their own; pages with a `noindex` tag are left out. GitHub repo Cragan22/salinelocal.com; pushing to `main` auto-deploys through Netlify (site shiny-sundae-68fd35).
 
 ## Before editing
 - Run `git pull` first.
