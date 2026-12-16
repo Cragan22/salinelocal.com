@@ -23,9 +23,9 @@ In `js/card-status.js`, under `"spotlight"`:
 2. Empty `soldSpots` and `dividedSpots` (leave the `{ }`).
 3. Leave `status: "booking"` and `nowBooking: "spotlight"`.
 
-Then update this page text by hand in `spotlight.html` (the FAQ is plain text and doesn't read the settings):
+Then update this page text by hand in `spotlight.html`:
 
-- FAQ "When does the next card mail?": change the edition, mail window and close date. Change it in the visible FAQ **and** the FAQPage JSON-LD in the `<head>`, word for word.
+- The Directory section: the month ("February card", "February issue") and its reserve-by date. The FAQ has no dates to change.
 - The static fallback text inside the `data-sl-text` spans and the banner in every page will still show the old dates if the script fails. Optional, but you can find-and-replace them across all `.html` files.
 
 Add the finished card to `past-cards.html` (newest first).
@@ -51,16 +51,15 @@ Spot IDs on the side without the Directory:
 | Bottom left Large | `front-l1` |
 | Bottom right, upper / lower Small | `front-s5` / `front-s6` |
 
-The other side has the Directory at the top left, in place of three Smalls:
+The other side has the Directory across the top, with no Medium:
 
 | Position | ID |
 |---|---|
-| Below the Directory, middle Small | `back-s1` |
-| Top right Medium | `back-m1` |
+| Below the Directory, left / middle / right Small | `back-s1` / `back-s2` / `back-s3` |
 | Bottom left Large | `back-l1` |
 | Bottom right, upper / lower Small | `back-s5` / `back-s6` |
 
-The Directory is plain HTML in `spotlight.html` (search for `sp-dir`). It's drawn twice: in the Live View and in the Directory section. The Directory section's price, issue month, deadline and Stripe link are also plain text there, so update them for each edition.
+The Directory is plain HTML in `spotlight.html` (search for `sp-dir`). The Directory section's price, issue month, deadline and Stripe link are also plain text there, so update them for each edition.
 
 Use the category, never the business name. The counter above the layout updates itself.
 

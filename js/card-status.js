@@ -27,7 +27,7 @@ var SL_CARD_SETTINGS = {
       // Sold spots on the 9x12 layout. Add one line per sold spot:
       //   "front-l1": "Roofing",
       // Spot IDs, one side: front-s1 to front-s6, front-m1, front-l1.
-      // Other side (has the Directory): back-s1, back-s5, back-s6, back-m1, back-l1.
+      // Directory side: back-s1 to back-s3, back-s5, back-s6, back-l1.
       // Category only, never a business name.
       soldSpots: {
         "back-s5": "Home Decor",
@@ -143,8 +143,7 @@ var SL_CARD_SETTINGS = {
   }
 
   // ── Spotlight 9x12 spot layout ─────────────────────────────────
-  // openLabel: lead with "Open" (the Directory illustration) instead of the size
-  function spotHTML(id, size, openLabel) {
+  function spotHTML(id, size) {
     var sold = (card("spotlight").soldSpots || {})[id];
     var s = SIZES[size];
     var el = document.createElement("div");
@@ -153,8 +152,6 @@ var SL_CARD_SETTINGS = {
     if (sold) {
       el.innerHTML = "<strong>SOLD</strong><small></small>";
       el.querySelector("small").textContent = sold;
-    } else if (openLabel) {
-      el.innerHTML = "<strong>Open</strong><small>" + s.name + " " + s.price + "</small>";
     } else {
       el.innerHTML = "<strong>" + s.name + "</strong><small>" + s.price +
         "</small><span class=\"sp-dims\">" + s.dims + "</span>";
@@ -169,8 +166,6 @@ var SL_CARD_SETTINGS = {
     var open = 0, sold = 0;
 
     faces.forEach(function (face) {
-      // The Directory illustration repeats the same card, so it isn't counted.
-      var repeat = !!face.closest("[data-sp-repeat]");
       face.querySelectorAll("[data-sp-slot]").forEach(function (slot) {
         var id = slot.getAttribute("data-sp-slot");
         var size = slot.getAttribute("data-sp-size");
@@ -191,9 +186,8 @@ var SL_CARD_SETTINGS = {
           parts = [[id, size]];
         }
         parts.forEach(function (p) {
-          var el = spotHTML(p[0], p[1], repeat);
-          if (repeat) { /* already counted */ }
-          else if (el.classList.contains("is-sold")) sold++; else open++;
+          var el = spotHTML(p[0], p[1]);
+          if (el.classList.contains("is-sold")) sold++; else open++;
           slot.appendChild(el);
         });
       });
