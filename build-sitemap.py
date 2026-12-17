@@ -37,11 +37,12 @@ PRIVATE_WORDS = {"thanks", "confirmation", "confirmed", "success", "admin", "tes
 PRIVATE_PHRASES = ("thank-you", "ad-details")
 
 LLMS_SUMMARY = (
-    "A free, invitation-only directory of locally owned businesses in Benton, Bryant, Bauxite, "
-    "Haskell, and the rest of Saline County, Arkansas. It's personally curated by Chris Ragan, a "
-    "Benton neighbor who interviews each business owner before featuring them. Saline Local also "
-    "publishes the Saline Local Spotlight, a 9x12 shared postcard mailed to 10,000+ Saline County "
-    "homes, and the Benton Community Card."
+    "A free directory of locally owned businesses in Benton, Bryant, Bauxite, Haskell, and the "
+    "rest of Saline County, Arkansas, personally curated by Chris Ragan, a Benton neighbor. Newer "
+    "features are written from Chris's interviews with the business owners. Listings marked "
+    "Verified & Trusted have been confirmed by the business; unverified listings have not. Saline "
+    "Local also publishes the Saline Local Spotlight, a 9x12 shared postcard mailed to 10,000+ "
+    "Saline County homes, and the Benton Community Card."
 )
 # Pages under "For local businesses" in llms.txt, in order.
 FOR_BUSINESSES = [
