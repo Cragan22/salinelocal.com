@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://salinelocal.com/sitemap.xml
+# llms.txt: https://salinelocal.com/llms.txt

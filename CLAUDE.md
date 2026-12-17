@@ -1,6 +1,6 @@
 # salinelocal.com
 
-Plain static HTML site, not WordPress. The only build step is `build-sitemap.py`, which Netlify runs on every deploy (`netlify.toml`) to write `sitemap.xml`. New pages are added on their own; pages with a `noindex` tag are left out. GitHub repo Cragan22/salinelocal.com; pushing to `main` auto-deploys through Netlify (site shiny-sundae-68fd35).
+Plain static HTML site, not WordPress. The only build step is `build-sitemap.py`, which Netlify runs on every deploy (`netlify.toml`) to write `sitemap.xml` and `llms.txt`. New pages are added on their own; pages with a `noindex` tag are left out of both. A new business or category page lands in `llms.txt` with its `<h1>` as the name and the first sentence of its meta description as the summary; any other new page has to be added to `FOR_BUSINESSES` in the script. GitHub repo Cragan22/salinelocal.com; pushing to `main` auto-deploys through Netlify (site shiny-sundae-68fd35).
 
 ## Before editing
 - Run `git pull` first.

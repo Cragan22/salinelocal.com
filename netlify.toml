@@ -1,4 +1,4 @@
-# The site is plain HTML. The only build step writes sitemap.xml.
+# The site is plain HTML. The only build step writes sitemap.xml and llms.txt.
 [build]
   command = "python3 build-sitemap.py"
   publish = "."

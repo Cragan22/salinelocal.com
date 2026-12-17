@@ -3,3 +3,4 @@
 *.psd
 # Written by build-sitemap.py on every deploy
 sitemap.xml
+llms.txt
