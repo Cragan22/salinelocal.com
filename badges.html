@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-TG5RLMFK');</script>
+  <!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <title>Add Your Saline Local Badge | Saline Local</title>
+  <meta name="robots" content="noindex" />
+  <meta name="description" content="Pick an As Featured on Saline Local badge for your website and copy the code." />
+  <link rel="canonical" href="https://salinelocal.com/badges" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Saline Local" />
+  <meta property="og:title" content="Add Your Saline Local Badge | Saline Local" />
+  <meta property="og:description" content="Pick an As Featured on Saline Local badge for your website and copy the code." />
+  <meta property="og:url" content="https://salinelocal.com/badges" />
+  <meta property="og:image" content="https://salinelocal.com/images/saline-local-share.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Add Your Saline Local Badge | Saline Local" />
+  <meta name="twitter:description" content="Pick an As Featured on Saline Local badge for your website and copy the code." />
+  <meta name="twitter:image" content="https://salinelocal.com/images/saline-local-share.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Nunito:wght@400;500;600;700;800&family=Aleo:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font: inherit; border: none; background: none; }
+    ul { list-style: none; }
+
+    /* ── Design tokens ─────────────────────────────────── */
+    :root {
+      --pine:         #1E3A2F;
+      --pine-dark:    #141F1A;
+      --pine-hover:   #2A4E3E;
+      --amber:        #C8923A;
+      --amber-light:  #E5A94F;
+      --amber-dark:   #AA7C31;
+      --cream:        #F8F5EE;
+      --parchment:    #EDE8DC;
+      --ink:          #1C1C1C;
+      --muted:        #6B7B74;
+      --border:       rgba(0,0,0,0.09);
+      --white:        #FFFFFF;
+      --font-serif:   'Merriweather', Georgia, serif;
+      --font-sans:    'Nunito', system-ui, sans-serif;
+      --font-heading: 'Aleo', Georgia, serif;
+      --radius:       8px;
+      --radius-lg:    14px;
+      --shadow-sm:    0 1px 4px rgba(0,0,0,0.07);
+      --shadow-md:    0 4px 18px rgba(0,0,0,0.10);
+      --shadow-lg:    0 16px 48px rgba(0,0,0,0.16);
+    }
+
+    /* ── Base ──────────────────────────────────────────── */
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--white);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── HEADER ────────────────────────────────────────── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 24px;
+    }
+
+    /* Logo */
+    .site-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .site-logo img {
+      height: 48px;
+      width: auto;
+    }
+    .logo-fallback {
+      font-family: var(--font-serif);
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: var(--pine);
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .logo-fallback small {
+      font-family: var(--font-sans);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Desktop nav */
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-item { position: relative; }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      border-radius: var(--radius);
+      transition: background .14s, color .14s;
+      white-space: nowrap;
+    }
+    .nav-link:hover,
+    .nav-item:hover > .nav-link,
+    .nav-item.is-open > .nav-link { color: var(--pine); background: var(--cream); }
+
+    .chevron {
+      width: 11px;
+      height: 11px;
+      transition: transform .18s;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .nav-item.is-open .chevron { transform: rotate(180deg); }
+
+    /* Mega drop */
+    .mega-drop {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 16px 18px 18px;
+      min-width: 210px;
+      z-index: 300;
+    }
+    .nav-item.is-open .mega-drop { display: block; }
+
+    .mega-drop li + li { margin-top: 1px; }
+    .mega-drop a {
+      display: block;
+      padding: 8px 10px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink);
+      border-radius: 6px;
+      transition: background .1s, color .1s;
+    }
+    .mega-drop a:hover { background: var(--cream); color: var(--pine); }
+
+    .mega-drop-footer {
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .mega-drop-footer a {
+      font-size: 0.8125rem;
+      font-weight: 800;
+      color: var(--amber) !important;
+      background: none !important;
+      padding: 0 10px !important;
+    }
+    .mega-drop-footer a:hover { color: var(--pine) !important; }
+
+    /* Spotlight pill */
+    .nav-spotlight {
+      padding: 9px 18px;
+      background: var(--amber);
+      color: var(--white) !important;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.01em;
+      transition: background .14s, transform .14s;
+    }
+    .nav-spotlight:hover { background: var(--amber-dark) !important; transform: translateY(-1px); }
+
+    /* Advertise dropdown */
+    .nav-advertise:hover > .nav-spotlight,
+    .nav-advertise.is-open > .nav-spotlight { background: var(--amber-dark); color: var(--white) !important; }
+    .nav-spotlight .chevron { color: currentColor; }
+    .mega-drop-right { left: auto; right: 0; min-width: 260px; }
+    .mega-drop .drop-title { display: block; }
+    .mega-drop .drop-sub { display: block; margin-top: 2px; font-size: 0.78rem; font-weight: 500; color: var(--muted); }
+
+    /* Hamburger */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius);
+      padding: 6px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: .2s;
+    }
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 68px 0 0 0;
+      background: var(--white);
+      z-index: 199;
+      overflow-y: auto;
+      padding: 16px 24px 32px;
+      border-top: 1px solid var(--border);
+    }
+    .mobile-nav.open { display: block; }
+
+    .mobile-section-label {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 20px 0 8px;
+    }
+    .mobile-section-label:first-child { padding-top: 8px; }
+
+    .mobile-nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      border-radius: var(--radius);
+      transition: background .12s;
+    }
+    .mobile-nav a:hover { background: var(--cream); }
+
+    .mobile-spotlight-link {
+      display: block;
+      margin-top: 20px;
+      padding: 15px 24px;
+      background: var(--amber);
+      color: var(--white) !important;
+      font-weight: 800;
+      text-align: center;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: background .14s;
+    }
+    .mobile-spotlight-link:hover { background: var(--amber-dark) !important; }
+    .mobile-spotlight-link + .mobile-spotlight-link { margin-top: 10px; }
+
+    /* ── BREADCRUMB ────────────────────────────────────── */
+    .listing-breadcrumb-bar {
+      background: var(--cream);
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .breadcrumb a { transition: color .14s; }
+    .breadcrumb a:hover { color: var(--pine); }
+    .breadcrumb-current { color: var(--ink); font-weight: 700; }
+
+    /* ── INTRO ─────────────────────────────────────────── */
+    .gf-intro {
+      padding: 64px 0 40px;
+      text-align: center;
+    }
+    .gf-intro-eyebrow {
+      display: block;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+    .gf-intro h1 {
+      font-family: var(--font-heading);
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.2;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* ── TWO-COLUMN CARD ───────────────────────────────── */
+    .gf-card-section { padding: 0 0 32px; }
+    .gf-card {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      max-width: 1080px;
+      margin: 0 auto;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    /* Left panel */
+    .gf-panel-left {
+      background: var(--pine);
+      color: rgba(255,255,255,0.86);
+      padding: 48px 44px;
+      display: flex;
+      flex-direction: column;
+    }
+    .gf-panel-left h2 {
+      font-family: var(--font-heading);
+      font-size: 1.625rem;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+    .gf-panel-left > p {
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+    .gf-checklist-label {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .gf-checklist { display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
+    .gf-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    .gf-checklist svg {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      color: var(--amber-light);
+      margin-top: 1px;
+    }
+    .gf-panel-left-closing {
+      margin-top: auto;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.0625rem;
+      color: var(--amber-light);
+    }
+
+    /* Right panel */
+    .gf-panel-right {
+      background: var(--cream);
+      padding: 48px 44px;
+    }
+    .gf-panel-right h2 {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+    .gf-panel-right-subtext {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    /* ── FORM ──────────────────────────────────────────── */
+    .gf-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .gf-form-field { margin-bottom: 16px; }
+    .gf-form-field label {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .gf-form-field input,
+    .gf-form-field select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid rgba(0,0,0,0.14);
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      color: var(--ink);
+      background: var(--white);
+      transition: border-color .14s;
+      appearance: none;
+    }
+    .gf-form-field select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5l4 4 4-4' stroke='%236B7B74' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 12px 12px;
+      padding-right: 34px;
+    }
+    .gf-form-field input:focus,
+    .gf-form-field select:focus { outline: none; border-color: var(--pine); }
+    .gf-form-submit {
+      width: 100%;
+      justify-content: center;
+      margin-top: 4px;
+    }
+    .form-error {
+      display: none;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      background: rgba(178,58,58,0.08);
+      border: 1px solid rgba(178,58,58,0.35);
+      border-radius: var(--radius);
+      color: #A23B3B;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-align: left;
+    }
+    .form-success {
+      display: none;
+      margin-top: 28px;
+      padding: 22px 24px;
+      background: var(--white);
+      border: 1.5px solid var(--pine);
+      border-radius: var(--radius-lg);
+      color: var(--pine);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    /* ── BUTTONS ───────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      font-weight: 800;
+      border-radius: 8px;
+      transition: background .15s, transform .15s;
+      white-space: nowrap;
+    }
+    .btn-amber-lg {
+      background: var(--amber);
+      color: var(--white);
+    }
+    .btn-amber-lg:hover { background: var(--amber-dark); transform: translateY(-1px); }
+
+    /* ── SUGGEST NOTE ──────────────────────────────────── */
+    .gf-suggest-note {
+      max-width: 1080px;
+      margin: 28px auto 72px;
+      text-align: center;
+      font-size: 16px;
+      color: var(--muted);
+      padding: 0 24px;
+    }
+    .gf-suggest-note a {
+      color: var(--pine);
+      font-weight: 700;
+      transition: color .14s;
+    }
+    .gf-suggest-note a:hover { color: var(--amber); }
+
+    /* ── FOOTER ────────────────────────────────────────── */
+    .site-footer {
+      background: var(--pine-dark);
+      color: rgba(255,255,255,0.58);
+      padding: 60px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.2fr;
+      gap: 48px;
+      margin-bottom: 52px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .footer-logo img { height: 30px; width: auto; }
+    .footer-logo-text {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 900;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.2;
+    }
+    .footer-logo-text small {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.38);
+    }
+
+    .footer-tagline {
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+    .footer-social {
+      display: flex;
+      gap: 10px;
+    }
+    .footer-social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.6);
+      transition: background .14s, color .14s;
+    }
+    .footer-social a:hover { background: rgba(255,255,255,0.14); color: var(--white); }
+
+    .footer-col h4 {
+      font-family: var(--font-heading);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 16px;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 8px; }
+    .footer-col ul a {
+      font-size: 0.875rem;
+      transition: color .14s;
+    }
+    .footer-col ul a:hover { color: var(--white); }
+
+    .partner-chips { display: flex; flex-direction: column; gap: 10px; }
+    .partner-chip {
+      display: inline-flex;
+      align-items: center;
+      background: var(--white);
+      border-radius: 8px;
+      padding: 12px 18px;
+      width: fit-content;
+    }
+    .partner-chip img { height: 48px; width: auto; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-bottom p { font-size: 0.8125rem; }
+    .footer-bottom-links {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-bottom-links a { font-size: 0.8125rem; transition: color .14s; }
+    .footer-bottom-links a:hover { color: var(--white); }
+
+    /* ── RESPONSIVE ────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .gf-card { grid-template-columns: 1fr; max-width: 620px; }
+      .gf-panel-left-closing { margin-top: 24px; }
+    }
+
+    @media (max-width: 768px) {
+      .main-nav { display: none; }
+      .nav-toggle { display: flex; }
+
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+
+      .gf-panel-left, .gf-panel-right { padding: 36px 28px; }
+      .gf-form-row { grid-template-columns: 1fr; }
+    }
+    /* ── BADGES PAGE ───────────────────────────────────── */
+    .bd-intro { padding: 56px 0 32px; text-align: center; }
+    .bd-intro h1 {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--pine);
+      line-height: 1.2;
+      max-width: 720px;
+      margin: 0 auto 14px;
+    }
+    .bd-intro p {
+      font-size: 1.0625rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .bd-main { padding: 0 0 72px; }
+    .bd-wrap { max-width: 960px; margin: 0 auto; }
+
+    .bd-step {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 32px 34px;
+      margin-bottom: 24px;
+    }
+    .bd-step-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .bd-step-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--pine);
+      color: var(--amber-light);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bd-step h2 {
+      font-family: var(--font-heading);
+      font-size: 1.375rem;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .bd-field { max-width: 480px; }
+    .bd-field label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .bd-field select,
+    .bd-field input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid rgba(0,0,0,0.14);
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      color: var(--ink);
+      background: var(--white);
+      transition: border-color .14s;
+      appearance: none;
+    }
+    .bd-field select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5l4 4 4-4' stroke='%236B7B74' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 12px 12px;
+      padding-right: 36px;
+    }
+    .bd-field select:focus,
+    .bd-field input:focus { outline: none; border-color: var(--pine); box-shadow: 0 0 0 3px rgba(229,169,79,0.35); }
+    .bd-other { margin-top: 16px; }
+    .bd-hint { font-size: 0.8125rem; color: var(--muted); margin-top: 6px; }
+
+    /* Badge cards */
+    .bd-badges {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .bd-badge { position: relative; display: block; cursor: pointer; }
+    .bd-badge input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+    .bd-badge-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color .14s, box-shadow .14s, transform .14s;
+    }
+    .bd-badge:hover .bd-badge-card { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+    .bd-badge input:focus-visible + .bd-badge-card { box-shadow: 0 0 0 3px rgba(229,169,79,0.55); }
+    .bd-badge input:checked + .bd-badge-card {
+      border-color: var(--amber-light);
+      box-shadow: 0 0 0 2px var(--amber-light), var(--shadow-md);
+    }
+    .bd-badge-preview {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+      padding: 24px;
+      background: var(--white);
+    }
+    .bd-badge-preview img { width: 160px; height: auto; }
+    .bd-badge.is-dark .bd-badge-preview { background: var(--pine); }
+    .bd-badge-info {
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--cream);
+      flex: 1;
+    }
+    .bd-badge-name {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 800;
+      color: var(--ink);
+      font-size: 0.9375rem;
+    }
+    .bd-badge-check {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(0,0,0,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      transition: background .14s, border-color .14s;
+    }
+    .bd-badge input:checked + .bd-badge-card .bd-badge-check {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: var(--amber-light);
+    }
+    .bd-badge-note { font-size: 0.875rem; color: var(--muted); line-height: 1.5; margin-top: 4px; }
+
+    /* Code box */
+    .bd-waiting { font-size: 1rem; color: var(--muted); }
+    .bd-code-area[hidden] { display: none; }
+    .bd-code {
+      display: block;
+      width: 100%;
+      min-height: 120px;
+      padding: 16px 18px;
+      border: 1.5px solid rgba(0,0,0,0.14);
+      border-radius: var(--radius);
+      background: var(--pine-dark);
+      color: var(--cream);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      resize: none;
+      white-space: pre-wrap;
+      word-break: break-all;
+      overflow-wrap: anywhere;
+    }
+    .bd-code:focus { outline: none; border-color: var(--amber-light); }
+    .bd-code-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .bd-copy {
+      background: var(--pine);
+      color: var(--white);
+      min-width: 140px;
+      justify-content: center;
+    }
+    .bd-copy:hover { background: var(--pine-hover); transform: translateY(-1px); }
+    .bd-copy.is-copied { background: var(--amber); color: var(--pine-dark); }
+    .bd-preview-label { font-size: 0.8125rem; font-weight: 700; color: var(--muted); }
+    .bd-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .bd-live-box {
+      display: inline-flex;
+      padding: 10px;
+      border-radius: var(--radius);
+      background: var(--white);
+      border: 1px solid var(--border);
+    }
+    .bd-live-box.is-dark { background: var(--pine); }
+    .bd-live-box img { width: 160px; height: auto; }
+
+    .bd-help {
+      background: var(--pine);
+      color: rgba(255,255,255,0.88);
+      border-radius: var(--radius-lg);
+      padding: 26px 32px;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+    .bd-help strong { color: var(--amber-light); }
+    .bd-help a { color: var(--amber-light); font-weight: 700; text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      .bd-intro { padding: 40px 0 24px; }
+      .bd-intro h1 { font-size: 1.625rem; }
+      .bd-step { padding: 24px 18px 26px; }
+      .bd-step h2 { font-size: 1.1875rem; }
+      .bd-badges { grid-template-columns: 1fr; }
+      .bd-field { max-width: none; }
+      .bd-help { padding: 22px 20px; }
+      .bd-live { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .bd-code { min-height: 190px; font-size: 0.8125rem; }
+    }
+
+
+  </style>
+  <link rel="stylesheet" href="/css/card-status.css" />
+  <script src="/js/card-status.js" defer></script>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TG5RLMFK"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+
+<!-- ════════════════════════════════════════════════
+     HEADER
+════════════════════════════════════════════════ -->
+<!-- Now booking banner: text and link come from /js/card-status.js -->
+<a href="/spotlight#claim-your-spot" class="sl-now-booking" data-sl-banner>
+  <strong>Now booking:</strong> <span data-sl-banner-text>the February 2027 Spotlight. 10,000+ homes across Saline County. Reserve your spot by January&nbsp;22.</span><span class="sl-now-booking-arrow" aria-hidden="true">&rarr;</span>
+</a>
+<header class="site-header">
+  <div class="container">
+    <div class="header-inner">
+
+      <a href="/" class="site-logo" aria-label="Saline Local — home">
+        <img src="/images/logo.png" alt="Saline Local" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+        <span class="logo-fallback" style="display:none">
+          Saline Local
+          <small>Saline County, AR</small>
+        </span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="main-nav">
+
+          <li class="nav-item"><a href="/get-featured.html" class="nav-link">Get Featured</a></li>
+
+          <li class="nav-item">
+            <a href="/food.html" class="nav-link">
+              Food
+              <svg class="chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2 4.5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <div class="mega-drop" role="menu">
+              <ul>
+                <li><a href="/restaurants.html" role="menuitem">Restaurants</a></li>
+                <li><a href="/catering.html" role="menuitem">Catering</a></li>
+                <li><a href="/dessert-shops.html" role="menuitem">Dessert Shops</a></li>
+              </ul>
+              <div class="mega-drop-footer">
+                <a href="/food.html">View all Food &rarr;</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <a href="/shopping.html" class="nav-link">
+              Shopping
+              <svg class="chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2 4.5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <div class="mega-drop" role="menu">
+              <ul>
+                <li><a href="/apparel-boutiques.html" role="menuitem">Apparel &amp; Boutiques</a></li>
+              </ul>
+              <div class="mega-drop-footer">
+                <a href="/shopping.html">View all Shopping &rarr;</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <a href="/services.html" class="nav-link">
+              Services
+              <svg class="chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2 4.5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <div class="mega-drop" role="menu">
+              <ul>
+                <li><a href="/lawn-tree-care.html" role="menuitem">Lawn &amp; Tree Care</a></li>
+              </ul>
+              <div class="mega-drop-footer">
+                <a href="/services.html">View all Services &rarr;</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <a href="/health.html" class="nav-link">
+              Health
+              <svg class="chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2 4.5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <div class="mega-drop" role="menu">
+              <ul>
+                <li><a href="/dental.html" role="menuitem">Dental</a></li>
+              </ul>
+              <div class="mega-drop-footer">
+                <a href="/health.html">View all Health &rarr;</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="nav-item nav-advertise">
+            <a href="/spotlight.html" class="nav-link nav-spotlight" data-sl-nav-advertise>
+              Advertise
+              <svg class="chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2 4.5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <div class="mega-drop mega-drop-right" role="menu">
+              <ul>
+                <li data-sl-nav-card="spotlight"><a href="/spotlight.html" role="menuitem"><span class="drop-title">Saline Local Spotlight <span class="sl-booking-badge" data-sl-booking-badge="spotlight">Booking</span></span><span class="drop-sub">10,000 homes &middot; from $300</span></a></li>
+                <li data-sl-nav-card="community-card" hidden><a href="/community-card.html" role="menuitem"><span class="drop-title">Saline Local Community Card <span class="sl-booking-badge" data-sl-booking-badge="community-card">Booking</span></span><span class="drop-sub">4,920 Benton homes &middot; $250 per spot</span></a></li>
+                <li><a href="/past-cards.html" role="menuitem"><span class="drop-title">Past Cards</span><span class="drop-sub">Every card we've mailed</span></a></li>
+              </ul>
+            </div>
+          </li>
+
+        </ul>
+      </nav>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
+  <p class="mobile-section-label">Company</p>
+  <ul>
+    <li><a href="/get-featured.html">Get Featured</a></li>
+    <li><a href="/about.html">About</a></li>
+    <li><a href="/contact.html">Contact</a></li>
+  </ul>
+  <p class="mobile-section-label">Browse</p>
+  <ul>
+    <li><a href="/food.html">Food &amp; Dining</a></li>
+    <li><a href="/shopping.html">Shopping</a></li>
+    <li><a href="/services.html">Services</a></li>
+    <li><a href="/health.html">Health &amp; Beauty</a></li>
+  </ul>
+  <p class="mobile-section-label">Advertise</p>
+  <a href="/spotlight.html" class="mobile-spotlight-link" data-sl-nav-card="spotlight">Spotlight Mailer &middot; from $300 <span class="sl-booking-badge" data-sl-booking-badge="spotlight">Booking</span></a>
+  <a href="/community-card.html" class="mobile-spotlight-link" data-sl-nav-card="community-card" hidden>Community Card &middot; $250 <span class="sl-booking-badge" data-sl-booking-badge="community-card">Booking</span></a>
+</nav>
+
+
+<!-- ════════════════════════════════════════════════
+     BREADCRUMB
+════════════════════════════════════════════════ -->
+<section class="listing-breadcrumb-bar">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span class="breadcrumb-current" aria-current="page">Featured Badges</span>
+    </nav>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     INTRO
+════════════════════════════════════════════════ -->
+<section class="bd-intro">
+  <div class="container">
+    <h1>Show Off Your Saline Local Feature</h1>
+    <p>If your business is featured on Saline Local, you can add an "As Featured on Saline Local" badge to your website. It links straight to your feature page and helps more people find your story.</p>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════
+     BADGE PICKER
+════════════════════════════════════════════════ -->
+<section class="bd-main">
+  <div class="container">
+    <div class="bd-wrap">
+
+      <!-- Step 1 -->
+      <div class="bd-step">
+        <div class="bd-step-head">
+          <span class="bd-step-num" aria-hidden="true">1</span>
+          <h2>Choose your business</h2>
+        </div>
+        <div class="bd-field">
+          <label for="bd-business">Your business</label>
+          <select id="bd-business">
+            <option value="">Select your business</option>
+              <option value="https://salinelocal.com/10-fitness">10 Fitness</option>
+              <option value="https://salinelocal.com/apex-health">Apex Health</option>
+              <option value="https://salinelocal.com/arkansas-pro-wash">Arkansas Pro Wash</option>
+              <option value="https://salinelocal.com/athletico-physical-therapy">Athletico Physical Therapy</option>
+              <option value="https://salinelocal.com/blue-house-bakery-cafe">Blue House Bakery &amp; Cafe</option>
+              <option value="https://salinelocal.com/browns-small-engine-inc">Brown's Small Engine, Inc.</option>
+              <option value="https://salinelocal.com/chilis-grill-bar">Chili's Grill &amp; Bar</option>
+              <option value="https://salinelocal.com/city-nails">City Nails</option>
+              <option value="https://salinelocal.com/community-first-insurance-partners">Community First Insurance Partners</option>
+              <option value="https://salinelocal.com/desert-rose-cat">Desert Rose CAT</option>
+              <option value="https://salinelocal.com/don-pepes-gourmet-burritos-tacos">Don Pepe's Gourmet Burritos &amp; Tacos</option>
+              <option value="https://salinelocal.com/equinovate-therapy-services">Equinovate Therapy Services</option>
+              <option value="https://salinelocal.com/flowers-and-home-benton-bryant">Flowers &amp; Home</option>
+              <option value="https://salinelocal.com/ginas-catering">Gina's Catering</option>
+              <option value="https://salinelocal.com/happy-scoops-italian-ice">Happy Scoops Italian Ice</option>
+              <option value="https://salinelocal.com/hideaway-pizza">Hideaway Pizza</option>
+              <option value="https://salinelocal.com/hteao">HTeaO</option>
+              <option value="https://salinelocal.com/hurricane-creek-dental">Hurricane Creek Dental</option>
+              <option value="https://salinelocal.com/irevive-phone-repair">iRevive Phone Repair</option>
+              <option value="https://salinelocal.com/italy-in-town">Italy in Town</option>
+              <option value="https://salinelocal.com/justin-reddin-design">Justin Reddin Design</option>
+              <option value="https://salinelocal.com/kidsource-therapy">Kidsource Therapy</option>
+              <option value="https://salinelocal.com/kinard-dental-arts-and-implants">Kinard Dental Arts and Implants</option>
+              <option value="https://salinelocal.com/knightly-arbor">Knightly Arbor</option>
+              <option value="https://salinelocal.com/loblolly-creamery">Loblolly Creamery</option>
+              <option value="https://salinelocal.com/medicare-hank">Medicare Hank</option>
+              <option value="https://salinelocal.com/mysaline">MySaline</option>
+              <option value="https://salinelocal.com/planet-fitness">Planet Fitness</option>
+              <option value="https://salinelocal.com/pretties-and-grace">Pretties &amp; Grace</option>
+              <option value="https://salinelocal.com/recover-restore-revive">Recover Restore Revive</option>
+              <option value="https://salinelocal.com/red-garrison">Red Garrison LLC</option>
+              <option value="https://salinelocal.com/red-robin">Red Robin</option>
+              <option value="https://salinelocal.com/saline-family-dental">Saline Family Dental</option>
+              <option value="https://salinelocal.com/servpro-of-saline-county">SERVPRO of Saline County</option>
+              <option value="https://salinelocal.com/stated-apparel-stated-outfitters">Stated Apparel | Stated Outfitters</option>
+              <option value="https://salinelocal.com/tjmaxx-homegoods">T.J. Maxx &amp; HomeGoods</option>
+              <option value="https://salinelocal.com/the-consignment-bar">The Consignment Bar</option>
+              <option value="https://salinelocal.com/the-frame-maker">The Frame Maker</option>
+              <option value="https://salinelocal.com/tommys-express-car-wash-benton">Tommy's Express Car Wash</option>
+              <option value="https://salinelocal.com/true-boutique">True Boutique</option>
+              <option value="https://salinelocal.com/whitworth-lawn-care">Whitworth Lawn Care</option>
+            <option value="other">Other (paste your feature page link)</option>
+          </select>
+        </div>
+        <div class="bd-field bd-other" id="bd-other-field" hidden>
+          <label for="bd-other-url">Your feature page URL</label>
+          <input type="url" id="bd-other-url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://salinelocal.com/your-business" />
+          <p class="bd-hint">Paste the full link to your page on Saline Local.</p>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="bd-step">
+        <div class="bd-step-head">
+          <span class="bd-step-num" aria-hidden="true">2</span>
+          <h2>Pick a badge</h2>
+        </div>
+        <div class="bd-badges" role="radiogroup" aria-label="Badge style">
+
+          <label class="bd-badge">
+            <input type="radio" name="bd-badge" value="1" />
+            <span class="bd-badge-card">
+              <span class="bd-badge-preview"><img src="/images/badges/Saline-Local-as-featured-1.png" alt="Outlined box badge" width="160" /></span>
+              <span class="bd-badge-info">
+                <span class="bd-badge-name">Outlined box <span class="bd-badge-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></span>
+                <span class="bd-badge-note">Looks best on light backgrounds.</span>
+              </span>
+            </span>
+          </label>
+
+          <label class="bd-badge">
+            <input type="radio" name="bd-badge" value="2" />
+            <span class="bd-badge-card">
+              <span class="bd-badge-preview"><img src="/images/badges/Saline-Local-as-featured-2.png" alt="Minimal badge" width="160" /></span>
+              <span class="bd-badge-info">
+                <span class="bd-badge-name">Minimal <span class="bd-badge-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></span>
+                <span class="bd-badge-note">No border. Light backgrounds, and great in a footer.</span>
+              </span>
+            </span>
+          </label>
+
+          <label class="bd-badge">
+            <input type="radio" name="bd-badge" value="3" />
+            <span class="bd-badge-card">
+              <span class="bd-badge-preview"><img src="/images/badges/Saline-Local-as-featured-3.png" alt="Bold header badge" width="160" /></span>
+              <span class="bd-badge-info">
+                <span class="bd-badge-name">Bold header <span class="bd-badge-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></span>
+                <span class="bd-badge-note">Stands out on light backgrounds.</span>
+              </span>
+            </span>
+          </label>
+
+          <label class="bd-badge">
+            <input type="radio" name="bd-badge" value="4" />
+            <span class="bd-badge-card">
+              <span class="bd-badge-preview"><img src="/images/badges/Saline-Local-as-featured-4.png" alt="Round seal badge" width="160" /></span>
+              <span class="bd-badge-info">
+                <span class="bd-badge-name">Round seal <span class="bd-badge-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></span>
+                <span class="bd-badge-note">Perfect for an About or Recognition section.</span>
+              </span>
+            </span>
+          </label>
+
+          <label class="bd-badge is-dark">
+            <input type="radio" name="bd-badge" value="5" />
+            <span class="bd-badge-card">
+              <span class="bd-badge-preview"><img src="/images/badges/Saline-Local-as-featured-5.png" alt="Dark badge" width="160" /></span>
+              <span class="bd-badge-info">
+                <span class="bd-badge-name">Dark <span class="bd-badge-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></span>
+                <span class="bd-badge-note">Made for dark backgrounds and footers.</span>
+              </span>
+            </span>
+          </label>
+
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="bd-step">
+        <div class="bd-step-head">
+          <span class="bd-step-num" aria-hidden="true">3</span>
+          <h2>Copy your code</h2>
+        </div>
+        <p class="bd-waiting" id="bd-waiting">Choose your business and a badge above, and your code will show up here.</p>
+        <div class="bd-code-area" id="bd-code-area" hidden>
+          <label for="bd-code" class="bd-preview-label">Your badge code</label>
+          <textarea id="bd-code" class="bd-code" readonly rows="4" spellcheck="false"></textarea>
+          <div class="bd-code-actions">
+            <button type="button" class="btn bd-copy" id="bd-copy">Copy code</button>
+            <span class="bd-live">
+              <span class="bd-preview-label">Preview:</span>
+              <a class="bd-live-box" id="bd-live-link" href="#" target="_blank" rel="noopener"><img id="bd-live-img" src="" alt="As Featured on Saline Local" width="160" /></a>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Help -->
+      <div class="bd-help">
+        <strong>Not sure where to put it?</strong> Forward this page to whoever handles your website. Most people add it to their About page or the footer of their site. Questions? Just reply to my email, or write to me at <a href="mailto:chris@salinelocal.com">chris@salinelocal.com</a>.
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer class="site-footer" aria-label="Site footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div>
+        <div class="footer-logo">
+          <img src="/images/saline-local-logo-footer.png" alt="Saline Local"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block'" />
+          <div class="footer-logo-text" style="display:none">
+            Saline Local
+            <small>Saline County, AR</small>
+          </div>
+        </div>
+        <p class="footer-tagline">
+          Locally owned businesses, personally curated, discovered by neighbors, for neighbors across Saline County, Arkansas.
+        </p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/gosalinelocal/" aria-label="Follow Saline Local on Facebook" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Discover</h4>
+        <ul>
+          <li><a href="/food.html">Food &amp; Dining</a></li>
+          <li><a href="/shopping.html">Shopping</a></li>
+          <li><a href="/services.html">Services</a></li>
+          <li><a href="/health.html">Health &amp; Beauty</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>For Businesses</h4>
+        <ul>
+          <li><a href="/get-featured.html">Get Listed (Free)</a></li>
+          <li><a href="/spotlight.html">Spotlight Mailer</a></li>
+          <li><a href="/community-card.html">Community Card</a></li>
+          <li><a href="/past-cards.html">Past Cards</a></li>
+          <li><a href="/about.html">About Saline Local</a></li>
+          <li><a href="/contact.html">Contact Chris</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Community Partners</h4>
+        <div class="partner-chips">
+          <div class="partner-chip">
+            <img src="/images/benton-chamber-logo.png" alt="Benton Area Chamber of Commerce" />
+          </div>
+          <div class="partner-chip">
+            <img src="/images/bryant-chamber-logo.png" alt="Bryant Chamber of Commerce" />
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Saline Local &nbsp;&middot;&nbsp; All Rights Reserved &nbsp;&middot;&nbsp; Saline County, Arkansas</p>
+      <ul class="footer-bottom-links">
+        <li><a href="/privacy.html">Privacy</a></li>
+        <li><a href="/terms.html">Terms</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  /* Mobile nav toggle */
+  const toggle = document.getElementById('nav-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  let navOpen = false;
+
+  function setNavState(open) {
+    navOpen = open;
+    toggle.setAttribute('aria-expanded', open);
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    mobileNav.classList.toggle('open', open);
+    mobileNav.setAttribute('aria-hidden', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  toggle.addEventListener('click', () => setNavState(!navOpen));
+
+  document.addEventListener('click', (e) => {
+    if (navOpen && !toggle.contains(e.target) && !mobileNav.contains(e.target)) {
+      setNavState(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navOpen) setNavState(false);
+  });
+
+
+  /* Nav dropdowns: hover-intent with a short close delay so moving the
+     cursor from the nav link down into the dropdown panel doesn't close
+     it, even if the path clips the gap between them. */
+  const CLOSE_DELAY = 180;
+
+  document.querySelectorAll('.nav-item').forEach((item) => {
+    const drop = item.querySelector('.mega-drop');
+    if (!drop) return;
+
+    let closeTimer = null;
+
+    function openDrop() {
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      item.classList.add('is-open');
+    }
+
+    function scheduleClose() {
+      if (closeTimer) clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => {
+        item.classList.remove('is-open');
+        closeTimer = null;
+      }, CLOSE_DELAY);
+    }
+
+    item.addEventListener('mouseenter', openDrop);
+    item.addEventListener('mouseleave', scheduleClose);
+    item.addEventListener('focusin', openDrop);
+    item.addEventListener('focusout', (e) => {
+      if (!item.contains(e.relatedTarget)) scheduleClose();
+    });
+  });
+
+  /* ── Badge picker ─────────────────────────────────────
+     ?page=red-garrison preselects that business. */
+  (function () {
+    const BADGE_BASE = 'https://salinelocal.com/images/badges/Saline-Local-as-featured-';
+    const select = document.getElementById('bd-business');
+    const otherField = document.getElementById('bd-other-field');
+    const otherInput = document.getElementById('bd-other-url');
+    const waiting = document.getElementById('bd-waiting');
+    const codeArea = document.getElementById('bd-code-area');
+    const codeBox = document.getElementById('bd-code');
+    const copyBtn = document.getElementById('bd-copy');
+    const liveLink = document.getElementById('bd-live-link');
+    const liveImg = document.getElementById('bd-live-img');
+    const radios = document.querySelectorAll('input[name="bd-badge"]');
+    let copyTimer = null;
+
+    function slugOf(url) {
+      return url.replace(/\/+$/, '').split('/').pop().replace(/\.html$/, '').toLowerCase();
+    }
+
+    function escapeAttr(text) {
+      return text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    /* A pasted link: add https:// when it's missing, and only accept http(s). */
+    function cleanUrl(raw) {
+      let text = raw.trim();
+      if (!text) return '';
+      if (!/^https?:\/\//i.test(text)) text = 'https://' + text.replace(/^\/+/, '');
+      try {
+        const url = new URL(text);
+        if (!/^https?:$/.test(url.protocol) || !url.hostname.includes('.')) return '';
+        url.protocol = 'https:';
+        return url.href;
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function featureUrl() {
+      if (select.value === 'other') return cleanUrl(otherInput.value);
+      return select.value;
+    }
+
+    function chosenBadge() {
+      const checked = document.querySelector('input[name="bd-badge"]:checked');
+      return checked ? checked.value : '';
+    }
+
+    function render() {
+      otherField.hidden = select.value !== 'other';
+      const url = featureUrl();
+      const badge = chosenBadge();
+      const ready = Boolean(url && badge);
+      codeArea.hidden = !ready;
+      waiting.hidden = ready;
+      if (!ready) return;
+      const src = BADGE_BASE + badge + '.png';
+      codeBox.value = '<a href="' + escapeAttr(url) + '" target="_blank" rel="noopener"><img src="' + src + '" alt="As Featured on Saline Local" width="160"></a>';
+      liveLink.href = url;
+      liveImg.src = '/images/badges/Saline-Local-as-featured-' + badge + '.png';
+      liveLink.classList.toggle('is-dark', badge === '5');
+      resetCopy();
+    }
+
+    /* Keep ?page= in the address bar, so a forwarded link keeps the business. */
+    function syncAddress() {
+      const params = new URLSearchParams(window.location.search);
+      if (select.value && select.value !== 'other') params.set('page', slugOf(select.value));
+      else params.delete('page');
+      const query = params.toString();
+      history.replaceState(null, '', window.location.pathname + (query ? '?' + query : '') + window.location.hash);
+    }
+
+    function resetCopy() {
+      if (copyTimer) clearTimeout(copyTimer);
+      copyTimer = null;
+      copyBtn.textContent = 'Copy code';
+      copyBtn.classList.remove('is-copied');
+    }
+
+    function showCopied() {
+      copyBtn.textContent = 'Copied!';
+      copyBtn.classList.add('is-copied');
+      if (copyTimer) clearTimeout(copyTimer);
+      copyTimer = setTimeout(resetCopy, 2000);
+    }
+
+    function fallbackCopy() {
+      codeBox.focus();
+      codeBox.select();
+      codeBox.setSelectionRange(0, codeBox.value.length);
+      try {
+        if (document.execCommand('copy')) showCopied();
+      } catch (e) { /* the code stays selected so it can be copied by hand */ }
+    }
+
+    copyBtn.addEventListener('click', function () {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(codeBox.value).then(showCopied, fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    });
+
+    codeBox.addEventListener('focus', function () { codeBox.select(); });
+
+    select.addEventListener('change', function () {
+      render();
+      syncAddress();
+      if (select.value === 'other') otherInput.focus();
+    });
+    otherInput.addEventListener('input', render);
+    radios.forEach(function (radio) { radio.addEventListener('change', render); });
+
+    /* Preselect from ?page= */
+    const wanted = new URLSearchParams(window.location.search).get('page');
+    if (wanted) {
+      const target = slugOf(wanted);
+      const match = Array.prototype.find.call(select.options, function (opt) {
+        return opt.value.startsWith('https://') && slugOf(opt.value) === target;
+      });
+      if (match) select.value = match.value;
+    }
+    render();
+  })();
+</script>
+
+</body>
+</html>
