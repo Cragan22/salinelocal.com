@@ -22,7 +22,7 @@ var SL_CARD_SETTINGS = {
       edition: "February 2027",
       reserveBy: "January 22, 2027",
       mailWindow: "early February 2027",
-      reach: "10,000+ homes across Saline County",
+      reach: "about 5,000 homes across Saline County",
 
       // Sold spots on the 9x12 layout. Add one line per sold spot:
       //   "front-l1": "Roofing",
