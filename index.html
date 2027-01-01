@@ -499,6 +499,23 @@
       height: 100%;
     }
 
+    /* Text placeholder for a card whose photo hasn't arrived yet */
+    .biz-banner-text {
+      background: #1E3A2F;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 30px 14px 10px;
+      text-align: center;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .biz-banner-text-name { font-size: 1.375rem; font-weight: 900; color: #F8F5EE; }
+    .biz-banner-text-tagline { font-size: 0.8125rem; color: #E5A94F; }
+
     .biz-cat-tag {
       position: absolute;
       top: 11px;
@@ -1063,6 +1080,26 @@
 
       <article class="biz-card">
         <div class="biz-banner">
+          <!-- Placeholder. Swap for the card photo when the real hero arrives. -->
+          <div class="biz-banner-bg biz-banner-text">
+            <p class="biz-banner-text-name">Xpress Electric LLC</p>
+            <p class="biz-banner-text-tagline">Power You Can Trust. For Those You Love.</p>
+          </div>
+          <span class="biz-cat-tag">Electrician</span>
+        </div>
+        <div class="biz-card-body">
+          <h3 class="biz-name"><a href="/xpress-electric.html">Xpress Electric LLC</a> <a href="/verification.html" class="status-pill is-verified"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Verified &amp; Trusted</a></h3>
+          <p class="biz-location">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Benton, AR
+          </p>
+          <p class="biz-desc">Call Xpress Electric and you'll get Kenneth Burns. He's the owner, he's the electrician, and right now he's the whole crew. He handles service calls, remodels, new construction, panel upgrades, generators and car chargers.</p>
+          <a href="/xpress-electric.html" class="biz-read-more">View Profile &rarr;</a>
+        </div>
+      </article>
+
+      <article class="biz-card">
+        <div class="biz-banner">
           <img src="/images/desert-rose-cat-card.jpg" alt="Desert Rose logo over photos of crews cleaning hardwood, carpet and tile, and repairing a damaged ceiling." class="biz-banner-bg" style="object-fit:cover;width:100%;height:100%;" />
           <span class="biz-cat-tag">Cleaning &amp; Restoration</span>
         </div>
@@ -1138,22 +1175,6 @@
           </p>
           <p class="biz-desc">From their office on Highway 5 North in Benton, Richard and Wendy Dennie and their team help families with Medicare, health, and life insurance, and their help is always free to the client.</p>
           <a href="/community-first-insurance-partners.html" class="biz-read-more">View Profile &rarr;</a>
-        </div>
-      </article>
-
-      <article class="biz-card">
-        <div class="biz-banner">
-          <img src="/images/hank-and-shelly-card.jpg" alt="Medicare Hank" class="biz-banner-bg" style="object-fit:cover;width:100%;height:100%;" />
-          <span class="biz-cat-tag">Medicare &amp; Insurance</span>
-        </div>
-        <div class="biz-card-body">
-          <h3 class="biz-name"><a href="/medicare-hank.html">Medicare Hank</a> <a href="/verification.html" class="status-pill is-verified"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Verified &amp; Trusted</a></h3>
-          <p class="biz-location">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            Benton, AR
-          </p>
-          <p class="biz-desc">Hank is an independent Medicare agent based in Benton, and together with his wife, Shelly, he helps seniors find the right coverage and then sticks around to make sure they're taken care of.</p>
-          <a href="/medicare-hank.html" class="biz-read-more">View Profile &rarr;</a>
         </div>
       </article>
 
